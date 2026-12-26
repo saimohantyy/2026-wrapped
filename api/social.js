@@ -29,11 +29,12 @@ async function youtube(u){
   const grab=(re)=>{const m=html.match(re);return m?m[1]:null;};
   const name=grab(/"channelMetadataRenderer":\{"title":"([^"]+)"/)||grab(/<meta property="og:title" content="([^"]+)"/);
   const avatar=grab(/"avatar":\{"thumbnails":\[\{"url":"([^"]+)"/);
-  const subs=grab(/"subscriberCountText":\{"simpleText":"([^"]+)"/)||grab(/([\d.,]+[KMB]?)\s+subscribers/i);
-  const vids=grab(/"videosCountText":\{"runs":\[\{"text":"([\d,]+)"/)||grab(/([\d,]+)\s+videos/i);
-  const views=grab(/"viewCountText":\{"simpleText":"([\d,]+) views"/);
+  // Datacenter fetch omits the channel header counts; the subscriber
+  // counts present belong to related channels. Never guess: leave null
+  // and the frontend manual fields take over.
+  const subs=null, vids=null, views=null;
   const bio=grab(/<meta property="og:description" content="([^"]*)"/);
-  if(!name&&!subs)return null;
+  if(!name)return null;
   return {username:handle.replace('@',''),name:str(name,80),avatar:https(avatar?avatar.replace(/\\u0026/g,'&'):null),
     subscribers:num(subs),videos:num(vids),views:num(views),bio:str(bio,300),topVideos:[]};
 }
