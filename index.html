@@ -1103,6 +1103,30 @@
   .acard .iaura{margin-top:2.5cqw;font-size:4cqw;font-weight:800}
   .acard .ifoot{margin-top:2cqw;font-size:2.8cqw;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.75)}
   .acard .sample-tag{position:absolute;top:4.5%;right:6%;z-index:3;background:#f2c14e;color:#2c1e04;font-size:2.8cqw;font-weight:900;letter-spacing:.14em;padding:1.4cqw 3cqw;border-radius:99px;transform:rotate(4deg)}
+  .quick-box{border:1.5px solid rgba(46,230,168,.5);border-radius:22px;padding:20px;background:linear-gradient(150deg,rgba(14,164,122,.16),rgba(37,99,235,.12) 55%,rgba(124,58,237,.16));margin-bottom:22px}
+  .quick-box h3,.gh-box h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:700}
+  .quick-box .qsub,.gh-box .qsub{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0 14px}
+  .qstep{display:flex;gap:11px;align-items:flex-start;margin-top:16px}
+  .qstep .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0ea47a,#7c3aed);color:#fff;font-size:13px;font-weight:800}
+  .qstep>div{flex:1;min-width:0}
+  .qstep strong{display:block;margin:2px 0 8px}
+  .ai-open-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ai-open-row .btn{flex:1 1 100px;min-height:46px;padding:11px 12px;font-size:14px}
+  #quickPaste{min-height:110px}
+  .exact-label{margin:4px 0 12px;font-size:15px}
+  .gh-box{margin-top:22px;border:1.5px solid rgba(255,255,255,.22);border-radius:22px;padding:20px;background:linear-gradient(150deg,rgba(88,101,242,.14),rgba(14,164,122,.1))}
+  .gcard{background:linear-gradient(160deg,#0d1117,#161b22 38%,#1f6feb 78%,#8957e5 125%)!important}
+  .gcard .ikicker{color:#79c0ff}
+  .gh-preview{max-width:320px;margin:16px auto 0}
+  .gh-actions{display:grid;gap:10px;margin-top:14px}
+  .gh-actions .btn{width:100%}
+  @media(max-width:480px){.quick-box,.gh-box{padding:16px}.username-row{flex-wrap:wrap}.username-row .btn{flex:1}}
+  .social-panel[hidden]{display:none}
+  .heatmap{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;overflow:hidden;justify-content:start;margin-top:26px;max-width:100%}
+  .heatmap i{width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.1)}
+  .heatmap .heat-1{background:#0e4429}.heatmap .heat-2{background:#006d32}
+  .heatmap .heat-3{background:#26a641}.heatmap .heat-4{background:#39d353}
+  @media(max-width:480px){.heatmap{grid-template-rows:repeat(7,8px);grid-auto-columns:8px;gap:2px}.heatmap i{width:8px;height:8px}}
   /* Digital Twin */
   .twin-box{margin-top:22px;border:1.5px solid rgba(255,255,255,.22);border-radius:22px;padding:20px;background:linear-gradient(150deg,rgba(253,29,29,.1),rgba(131,58,180,.12) 48%,rgba(14,164,122,.12))}
   .twin-box h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:700}
@@ -1510,7 +1534,28 @@
       <div class="grid">
         <div class="panel">
           <h2>Your AI Wrapped</h2>
-          <p class="sub">OpenAI never made a 2026 one — so here’s yours. Drop your ChatGPT export and get your real numbers: chats, busiest hour, top topics, your AI persona and aura. <strong>Parsed 100% on your device — your chats are never uploaded, no account, nothing stored.</strong></p>
+          <p class="sub">OpenAI never made a 2026 one — so here’s yours, in <strong>under 30 seconds</strong>. No export email, no waiting, no password. Quick mode asks <em>your own AI</em> to estimate your year; the export below gives exact numbers if you want them.</p>
+          <div class="quick-box" id="quickBox">
+            <h3>⚡ Quick mode — 30 seconds</h3>
+            <p class="qsub">The authorize-style shortcut, honestly: ChatGPT/Claude/Gemini don’t offer a login that shares chat history with anyone. So your AI summarises itself, you paste the reply here, and your Wrapped appears. Nothing leaves this tab.</p>
+            <div class="qstep"><span class="n">1</span><div>
+              <strong>Copy the magic prompt, paste it into your AI</strong>
+              <button class="btn btn-ai" id="copyPromptBtn" type="button">Copy magic prompt</button>
+              <div class="ai-open-row">
+                <a class="btn btn-ghost" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT ↗</a>
+                <a class="btn btn-ghost" href="https://claude.ai" target="_blank" rel="noopener">Open Claude ↗</a>
+                <a class="btn btn-ghost" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini ↗</a>
+              </div>
+            </div></div>
+            <div class="qstep"><span class="n">2</span><div>
+              <strong>Paste its reply here</strong>
+              <label class="sr-only" for="quickPaste">Paste your AI reply</label>
+              <textarea id="quickPaste" placeholder="Paste the whole reply — code block and all. We’ll find the JSON inside it."></textarea>
+              <button class="btn btn-ai" id="quickGoBtn" type="button" style="margin-top:10px">✦ Show my Wrapped</button>
+              <p class="field-hint">Labelled “estimated by your AI” on your card — ranges, not fake precision.</p>
+            </div></div>
+          </div>
+          <h3 class="exact-label">Want exact numbers instead? Drop your export</h3>
 
           <div class="dropzone" id="aiDropzone">
             <strong>Drop your export here</strong>
@@ -1553,6 +1598,105 @@
             <button class="btn btn-twin" id="aiTwinBtn" type="button">✦ Add your Insta side — unlock your Digital Twin</button>
           </div>
           <div class="twin-box" id="twinBoxAi"></div>
+          <div class="gh-box" id="socialHub">
+            <h3>✦ Socials Wrapped hub</h3>
+            <p class="qsub">Every platform, one place: username in, story + share card out. Do any two and your Digital Twin unlocks with those sides.</p>
+            <div class="chips" id="socialChips" role="group" aria-label="Choose platform">
+              <button class="chip" type="button" data-social="insta">📸 Insta</button>
+              <button class="chip" type="button" data-social="ai">🤖 AI</button>
+              <button class="chip" type="button" data-social="github" aria-pressed="true">🐙 GitHub</button>
+              <button class="chip" type="button" data-social="youtube" aria-pressed="false">▶️ YouTube</button>
+              <button class="chip" type="button" data-social="spotify" aria-pressed="false">🎧 Spotify</button>
+              <button class="chip" type="button" data-social="threads" aria-pressed="false">🧵 Threads</button>
+              <button class="chip" type="button" data-social="x" aria-pressed="false">𝕏 X</button>
+            </div>
+
+            <div class="social-panel" id="socialPanelGithub">
+              <p class="qsub" style="margin-top:14px">Just a username. Public profile, repos, contributions and recent activity — no login, no token.</p>
+              <label for="ghUser">GitHub username</label>
+              <div class="username-row">
+                <input type="text" id="ghUser" maxlength="60" placeholder="@octocat" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                <button class="btn btn-fetch" id="ghFetchBtn" type="button">Wrap me</button>
+              </div>
+              <div class="ai-status" id="ghStatus" role="status" aria-live="polite"></div>
+              <div id="ghResult"></div>
+            </div>
+
+            <div class="social-panel" id="socialPanelYoutube" hidden>
+              <p class="qsub" style="margin-top:14px">Your channel handle or link. We read your public channel page — subscribers, videos, views, top uploads.</p>
+              <label for="ytUser">YouTube handle or channel link</label>
+              <div class="username-row">
+                <input type="text" id="ytUser" maxlength="160" placeholder="@yourchannel" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                <button class="btn btn-fetch" id="ytFetchBtn" type="button">Wrap me</button>
+              </div>
+              <div class="ai-status" id="ytStatus" role="status" aria-live="polite"></div>
+              <div id="ytResult"></div>
+              <label style="margin-top:18px">Or type your numbers</label>
+              <div class="row3">
+                <input type="number" id="ytSubs" min="0" placeholder="Subscribers" aria-label="Subscribers" />
+                <input type="number" id="ytVideos" min="0" placeholder="Videos" aria-label="Videos" />
+                <input type="number" id="ytViews" min="0" placeholder="Total views" aria-label="Total views" />
+              </div>
+              <input type="text" id="ytTop" maxlength="90" placeholder="Your biggest video title" aria-label="Biggest video title" style="margin-top:10px" />
+              <button class="btn btn-ghost" id="ytManualBtn" type="button" style="width:100%;margin-top:10px">Make my YouTube Wrapped</button>
+            </div>
+
+            <div class="social-panel" id="socialPanelSpotify" hidden>
+              <p class="qsub" style="margin-top:14px"><strong>Music Wrapped.</strong> Spotify’s authorize needs app approval we don’t have yet, so here’s the honest quick path: your Last.fm username for real listening data, or type your top artist and song. Paste a Spotify playlist/profile link to name your card.</p>
+              <label for="spUser">Last.fm username <span class="hint">or Spotify playlist/profile link</span></label>
+              <div class="username-row">
+                <input type="text" id="spUser" maxlength="200" placeholder="lastfm username or open.spotify.com/…" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                <button class="btn btn-fetch" id="spFetchBtn" type="button">Wrap me</button>
+              </div>
+              <div class="ai-status" id="spStatus" role="status" aria-live="polite"></div>
+              <div id="spResult"></div>
+              <label style="margin-top:18px">Or type your year in music</label>
+              <div class="row2">
+                <input type="text" id="spArtist" maxlength="70" placeholder="Top artist" aria-label="Top artist" />
+                <input type="text" id="spSong" maxlength="90" placeholder="Top song" aria-label="Top song" />
+              </div>
+              <input type="number" id="spPlays" min="0" placeholder="Scrobbles / plays this year (optional)" aria-label="Plays this year" style="margin-top:10px" />
+              <button class="btn btn-ghost" id="spManualBtn" type="button" style="width:100%;margin-top:10px">Make my Music Wrapped</button>
+            </div>
+
+            <div class="social-panel" id="socialPanelThreads" hidden>
+              <p class="qsub" style="margin-top:14px">Your Threads handle. Public followers, posts and your top post, wrapped as a story.</p>
+              <label for="thUser">Threads username</label>
+              <div class="username-row">
+                <input type="text" id="thUser" maxlength="80" placeholder="@your.username" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                <button class="btn btn-fetch" id="thFetchBtn" type="button">Wrap me</button>
+              </div>
+              <div class="ai-status" id="thStatus" role="status" aria-live="polite"></div>
+              <div id="thResult"></div>
+              <label style="margin-top:18px">Or type your numbers</label>
+              <div class="row3">
+                <input type="number" id="thFollowers" min="0" placeholder="Followers" aria-label="Followers" />
+                <input type="number" id="thFollowing" min="0" placeholder="Following" aria-label="Following" />
+                <input type="number" id="thPosts" min="0" placeholder="Posts" aria-label="Posts" />
+              </div>
+              <button class="btn btn-ghost" id="thManualBtn" type="button" style="width:100%;margin-top:10px">Make my Threads Wrapped</button>
+            </div>
+
+            <div class="social-panel" id="socialPanelX" hidden>
+              <p class="qsub" style="margin-top:14px">Your X handle. Public followers, posts and your top post, wrapped as a story.</p>
+              <label for="xUser">X username</label>
+              <div class="username-row">
+                <input type="text" id="xUser" maxlength="80" placeholder="@yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                <button class="btn btn-fetch" id="xFetchBtn" type="button">Wrap me</button>
+              </div>
+              <div class="ai-status" id="xStatus" role="status" aria-live="polite"></div>
+              <div id="xResult"></div>
+              <label style="margin-top:18px">Or type your numbers</label>
+              <div class="row3">
+                <input type="number" id="xFollowers" min="0" placeholder="Followers" aria-label="Followers" />
+                <input type="number" id="xFollowing" min="0" placeholder="Following" aria-label="Following" />
+                <input type="number" id="xPosts" min="0" placeholder="Posts" aria-label="Posts" />
+              </div>
+              <button class="btn btn-ghost" id="xManualBtn" type="button" style="width:100%;margin-top:10px">Make my X Wrapped</button>
+            </div>
+
+            <div class="twin-box" id="hubTwinBox" style="margin-top:20px"></div>
+          </div>
           <p class="privacy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             <span>Your export is read locally in your browser and the numbers are computed here — nothing is uploaded, no account, no tracking. Close the tab and it’s gone.</span>
@@ -2928,6 +3072,9 @@
       e.stopPropagation();
       if (storyKind === "ai") downloadAiPNG(this);
       else if (storyKind === "twin") downloadTwinPNG(this);
+      else if (storyKind === "github") downloadGithubPNG(this);
+      else if (storyKind === "social") downloadSocialPNG(this);
+      else if (storyKind === "socialtwin") downloadHubTwinPNG(this);
       else downloadInstaPNG(this);
     });
     var sh = $("storyShareBtn");
@@ -2937,6 +3084,9 @@
         e.stopPropagation();
         if (storyKind === "ai") shareAiPNG();
         else if (storyKind === "twin") shareTwinPNG();
+        else if (storyKind === "github") shareGithubPNG();
+        else if (storyKind === "social") shareSocialPNG();
+        else if (storyKind === "socialtwin") shareHubTwinPNG();
         else shareInstaPNG(this);
       });
     }
@@ -3612,8 +3762,8 @@
   function aiCardHTML(s){
     var top = s.topics[0];
     return '<div class="acard"><div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
-      (s.isSample ? '<span class="sample-tag">SAMPLE</span>' : '') +
-      '<p class="ikicker">AI · 2026 WRAPPED</p>' +
+      (s.isSample ? '<span class="sample-tag">SAMPLE</span>' : s.isQuick ? '<span class="sample-tag">QUICK · ESTIMATED</span>' : '') +
+      '<p class="ikicker">AI · 2026 WRAPPED' + (s.isQuick ? ' · ESTIMATED BY YOUR AI' : '') + '</p>' +
       '<p class="iyear">2026</p><p class="iwrapped">WRAPPED</p>' +
       '<span class="ai-orb" aria-hidden="true">' + esc(s.persona.emoji) + '</span>' +
       '<p class="ipersona">' + esc(s.persona.title) + '</p>' +
@@ -3635,14 +3785,14 @@
     var s = aiStats;
     $("aiPreview").innerHTML = aiCardHTML(s);
     $("aiExampleBadge").style.display = aiDone && !s.isSample ? "none" : "";
-    $("aiExampleBadge").textContent = s.isSample ? "Sample — drop your export" : "Your AI Wrapped";
+    $("aiExampleBadge").textContent = s.isSample ? "Sample — try Quick mode" : s.isQuick ? "Quick mode · estimated by your AI" : "Your AI Wrapped · exact";
     $("aiSampleNote").classList.toggle("show", aiDone && s.isSample);
     var grid = $("aiStatsGrid");
     if (aiDone){
       var top = s.topics[0];
       var cells = [
-        [fmtNum(s.chats), "chats · " + s.periodLabel],
-        [fmtNum(s.messages), "your messages"],
+        [(s.isQuick ? "~" : "") + fmtNum(s.chats), "chats · " + s.periodLabel],
+        [(s.isQuick ? "~" : "") + fmtNum(s.messages), s.isQuick ? "messages · estimated" : "your messages"],
         [fmtNum(s.activeDays) + " days", "active · " + s.streak + "-day streak"],
         [aiHourLabel(s.busiestHour), "busiest hour · " + s.nightPct + "% after midnight"],
         [top ? top.label : "—", "top topic" + (top ? " · " + top.pct + "% of chats" : "")],
@@ -3677,6 +3827,7 @@
       isSample: stats.isSample
     };
     setAiStatus("ok", statusHtml);
+    if (typeof registerTwinSide === "function" && !stats.isSample) registerTwinSide({ key: "ai", label: "AI", persona: stats.persona.title, emoji: stats.persona.emoji, aura: stats.aura, meta: fmtNum(stats.chats) + " chats" + (stats.isQuick ? " · estimated" : "") });
     updateAiUI();
     burstConfetti(70);
   }
@@ -3731,7 +3882,7 @@
   });
   $("aiSampleBtn").addEventListener("click", function(){
     acceptAiStats(aiSampleStats(),
-      "Sample loaded 🧪 This is <strong>made-up data</strong> so you can play with the story — drop your real export above whenever you’re ready.");
+      "Sample loaded 🧪 This is <strong>made-up data</strong> so you can play with the story — try Quick mode above, or drop your real export whenever you’re ready.");
   });
 
   /* ---- Digital Twin ---- */
@@ -3746,6 +3897,7 @@
     } else if (!hasNumbers) {
       twinInsta = null;
     }
+    if (twinInsta && typeof registerTwinSide === "function") registerTwinSide({ key: "insta", label: "Insta", persona: twinInsta.persona, emoji: twinInsta.emoji, aura: twinInsta.aura, meta: "@" + twinInsta.user + " · " + shortNum(twinInsta.followers) + " followers" });
     var cta = $("instaTwinCta");
     if (cta) cta.style.display = twinInsta && !twinAi ? "" : "none";
     renderTwinBoxes();
@@ -3846,7 +3998,7 @@
   function openStoryGeneric(slides, kind, meta, aura){
     storySlides = slides;
     storyKind = kind;
-    $("storyOverlay").setAttribute("aria-label", kind === "twin" ? "Your Digital Twin story" : "Your AI Wrapped story");
+    $("storyOverlay").setAttribute("aria-label", kind === "twin" ? "Your Digital Twin story" : kind === "github" ? "Your GitHub Wrapped story" : "Your AI Wrapped story");
     storyMetaText = meta;
     storyAuraValue = aura;
     storyIndex = 0;
@@ -3870,7 +4022,7 @@
       '<p class="skicker anim" style="--d:0s">AI · WRAPPED' + (s.isSample ? ' · SAMPLE' : '') + '</p>' +
       '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
       '<span class="anim" style="--d:.2s;display:block"><span class="ai-orb" style="width:148px;height:148px;font-size:72px;display:grid;place-items:center;border-radius:50%;margin:26px auto 0;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(255,255,255,.08) 55%),linear-gradient(140deg,#0ea47a,#7c3aed);border:2px solid rgba(255,255,255,.55);box-shadow:0 24px 55px rgba(0,0,0,.45)">' + esc(s.persona.emoji) + '</span></span>' +
-      '<p class="ssub anim" style="--d:.42s">Your year with AI, from your own export — ' + esc(s.periodLabel) + ', parsed on your device.</p>' +
+      '<p class="ssub anim" style="--d:.42s">' + (s.isQuick ? 'Your year with AI, estimated by your own AI — ' : 'Your year with AI, from your own export — ') + esc(s.periodLabel) + (s.isQuick ? '.' : ', parsed on your device.') + '</p>' +
       '<span class="tap-hint-pill anim" style="--d:.6s">Tap to begin →</span>');
     add("numbers", "01", 6800, true,
       '<p class="skicker anim" style="--d:0s">THE NUMBERS</p>' +
@@ -3952,7 +4104,7 @@
         '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
         '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
       '</div>' +
-      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it and challenge a friend to drop their export.</p>');
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it and challenge a friend — 30 seconds, no export needed.</p>');
     return finalizeSlides(slides);
   }
   function buildTwinSlides(){
@@ -4048,7 +4200,7 @@
     ctx.fillStyle = "#a7f3d0";
     ctx.font = "800 30px Archivo, sans-serif";
     try{ ctx.letterSpacing = "9px"; }catch(e){}
-    ctx.fillText("AI · 2026 WRAPPED" + (s.isSample ? " · SAMPLE" : ""), cx, 150);
+    ctx.fillText("AI · 2026 WRAPPED" + (s.isSample ? " · SAMPLE" : s.isQuick ? " · ESTIMATED" : ""), cx, 150);
     try{ ctx.letterSpacing = "0px"; }catch(e){}
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 150px Archivo, sans-serif";
@@ -4219,6 +4371,1108 @@
     $("shareAiBtn").addEventListener("click", shareAiPNG);
   }
 
+  /* ================= QUICK MODE + GITHUB WRAPPED ================= */
+  var MAGIC_PROMPT = [
+    "You are helping me make my 2026 AI Wrapped. Based on everything you know about me from our conversations this year (your memory and history of me), estimate my year with AI.",
+    "",
+    "Reply with ONLY one compact JSON code block, no other text. Use honest estimates/ranges from what you actually remember — do NOT invent precise counts. If unsure, give a modest round estimate.",
+    "",
+    "```json",
+    "{",
+    '  "name": "my first name if you know it, else empty string",',
+    '  "chats_estimate": 120,',
+    '  "messages_estimate": 900,',
+    '  "active_days_estimate": 140,',
+    '  "busiest_hour": 23,',
+    '  "night_owl_pct": 25,',
+    '  "top_topics": ["coding", "career", "life advice"],',
+    '  "top_words": ["please", "fix", "why", "help", "again"],',
+    '  "please_count_estimate": 60,',
+    '  "persona_hint": "one of: Debug Goblin, Prompt Engineer, 2 AM Philosopher, Life Coach Client, Founder Mode, Student Grinder, Polite Overthinker, Chaos Gremlin",',
+    '  "roast_line": "one gentle, funny roast sentence about how I use AI",',
+    '  "prediction_2027": "one warm, specific prediction for my 2027",',
+    '  "aura": 82,',
+    '  "estimated": true',
+    "}",
+    "```",
+    "",
+    "busiest_hour is 0-23 in my local time. night_owl_pct is % of my messages between midnight and 5 AM. aura is 40-99. Keep top_topics to 3 and top_words to 5."
+  ].join("\n");
+
+  function clampNum(v, min, max, fallback){
+    var n = typeof v === "string" ? parseFloat(v.replace(/[^0-9.\-]/g, "")) : Number(v);
+    if (!isFinite(n)) return fallback;
+    return Math.max(min, Math.min(max, Math.round(n)));
+  }
+  function cleanStr(v, max){
+    if (typeof v !== "string") return "";
+    return v.replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, max || 120);
+  }
+  function cleanList(v, maxItems, maxLen){
+    if (!Array.isArray(v)) return [];
+    var out = [];
+    v.forEach(function(x){
+      var s = cleanStr(typeof x === "string" ? x : (x && (x.label || x.word || x.name)) || "", maxLen || 40);
+      if (s && out.indexOf(s) < 0) out.push(s);
+    });
+    return out.slice(0, maxItems);
+  }
+  /* Extract + repair JSON from an AI reply: code fences, prose around it,
+     smart quotes, trailing commas, single quotes. Returns object or null. */
+  function extractQuickJSON(text){
+    if (!text || typeof text !== "string") return null;
+    var candidates = [];
+    var fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence) candidates.push(fence[1]);
+    var first = text.indexOf("{"), last = text.lastIndexOf("}");
+    if (first >= 0 && last > first) candidates.push(text.slice(first, last + 1));
+    candidates.push(text);
+    for (var i = 0; i < candidates.length; i++){
+      var raw = candidates[i].trim()
+        .replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'")
+        .replace(/,\s*([}\]])/g, "$1");
+      try { var o = JSON.parse(raw); if (o && typeof o === "object" && !Array.isArray(o)) return o; } catch(e){}
+      /* single-quoted keys/values repair */
+      try {
+        var fixed = raw.replace(/'([^']*)'\s*:/g, '"$1":').replace(/:\s*'([^']*)'/g, ': "$1"')
+          .replace(/\[\s*'([^']*)'/g, '["$1"').replace(/,\s*'([^']*)'/g, ', "$1"');
+        var o2 = JSON.parse(fixed);
+        if (o2 && typeof o2 === "object" && !Array.isArray(o2)) return o2;
+      } catch(e){}
+    }
+    return null;
+  }
+  function quickPersona(hint, nightPct, topics){
+    var h = cleanStr(hint, 60).toLowerCase();
+    var keys = Object.keys(AI_PERSONAS);
+    for (var i = 0; i < keys.length; i++){
+      if (h && AI_PERSONAS[keys[i]].title.toLowerCase() === h) return AI_PERSONAS[keys[i]];
+    }
+    for (var j = 0; j < keys.length; j++){
+      var t = AI_PERSONAS[keys[j]].title.toLowerCase();
+      if (h && (h.indexOf(t.split(" ")[0]) >= 0 || t.indexOf(h.split(" ")[0]) >= 0)) return AI_PERSONAS[keys[j]];
+    }
+    if (hint && cleanStr(hint, 40).length >= 3)
+      return { title: cleanStr(hint, 40), emoji: "✨", line: "Your own AI named this persona — it knows you better than any quiz." };
+    if (nightPct >= 25) return AI_PERSONAS.night;
+    var joined = topics.join(" ").toLowerCase();
+    if (/code|debug|program|software/.test(joined)) return AI_PERSONAS.debug;
+    if (/business|startup|money|market/.test(joined)) return AI_PERSONAS.founder;
+    if (/study|exam|learn/.test(joined)) return AI_PERSONAS.student;
+    if (/life|advice|feel|health/.test(joined)) return AI_PERSONAS.coach;
+    return AI_PERSONAS.prompt;
+  }
+  function parseQuickReply(text){
+    var o = extractQuickJSON(text);
+    if (!o) return null;
+    var chats = clampNum(o.chats_estimate != null ? o.chats_estimate : o.chats, 1, 100000, 0);
+    var messages = clampNum(o.messages_estimate != null ? o.messages_estimate : o.messages, 1, 1000000, 0);
+    if (!chats && !messages) return null;
+    if (!chats) chats = Math.max(1, Math.round(messages / 8));
+    if (!messages) messages = chats * 8;
+    if (messages < chats) messages = chats;
+    var topicsRaw = cleanList(o.top_topics || o.topics, 3, 42);
+    if (!topicsRaw.length) topicsRaw = ["Everything"];
+    var wordsRaw = cleanList(o.top_words || o.words, 5, 28);
+    var nightPct = clampNum(o.night_owl_pct != null ? o.night_owl_pct : o.night_pct, 0, 100, 12);
+    var busiestHour = clampNum(o.busiest_hour, 0, 23, nightPct >= 25 ? 2 : 21);
+    var activeDays = clampNum(o.active_days_estimate != null ? o.active_days_estimate : o.active_days,
+      1, 365, Math.max(1, Math.min(365, Math.round(chats * 0.8))));
+    var please = clampNum(o.please_count_estimate != null ? o.please_count_estimate : o.please, 0, 100000, 0);
+    var persona = quickPersona(o.persona_hint || o.persona, nightPct, topicsRaw);
+    var hourCounts = [];
+    for (var hh = 0; hh < 24; hh++){
+      var dist = Math.min(Math.abs(hh - busiestHour), 24 - Math.abs(hh - busiestHour));
+      hourCounts.push(Math.max(1, Math.round(100 * Math.exp(-dist * dist / 18))));
+    }
+    var pcts = [52, 31, 17];
+    var stats = {
+      source: "Quick mode", isSample: false, isQuick: true, estimated: true,
+      name: cleanStr(o.name, 40),
+      periodLabel: "2026 · estimated by your AI", usedYear: true,
+      chats: chats, messages: messages, activeDays: activeDays,
+      streak: Math.max(1, Math.min(30, Math.round(activeDays / 14))),
+      busiestDay: null, busiestHour: busiestHour, hourCounts: hourCounts,
+      nightPct: nightPct, avgLen: 140, longest: null,
+      topWords: wordsRaw.map(function(w, i){ return { word: w, count: Math.max(2, Math.round(messages * [0.06,0.045,0.035,0.025,0.018][i] || 0.01)) }; }),
+      topics: topicsRaw.map(function(t, i){
+        return { key: "quick" + i, label: t, count: pcts[i] || 10, pct: pcts[i] || 10 };
+      }),
+      please: please, thanks: 0, sorry: 0,
+      questionPct: 55,
+      codePct: /code|debug|program|software|tech/i.test(topicsRaw.join(" ")) ? 45 : 12,
+      persona: persona,
+      aura: clampNum(o.aura, 40, 99, Math.max(48, Math.min(96, Math.round(52 + Math.log10(messages + 1) * 11 + nightPct * 0.15)))),
+      roast: cleanStr(o.roast_line || o.roast, 260),
+      prediction: cleanStr(o.prediction_2027 || o.prediction, 280)
+    };
+    if (!stats.roast) stats.roast = aiRoast(stats);
+    if (!stats.prediction) stats.prediction = AI_PREDICTIONS[persona.title] ||
+      "In 2027, the thing you keep asking AI about becomes the thing you actually do. Watch this space.";
+    return stats;
+  }
+  function copyText(text, btn, doneLabel){
+    function done(){
+      if (!btn) return;
+      var orig = btn.innerHTML;
+      btn.innerHTML = doneLabel;
+      setTimeout(function(){ btn.innerHTML = orig; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(); });
+    } else fallbackCopy();
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){
+        setAiStatus("error", "Copy didn’t work in this browser — long-press the prompt text after tapping again, or use the export path below.");
+      }
+      ta.remove();
+    }
+  }
+  $("copyPromptBtn").addEventListener("click", function(){
+    copyText(MAGIC_PROMPT, this, "Copied ✓ — now paste it into your AI");
+  });
+  function runQuickMode(){
+    var text = $("quickPaste").value;
+    if (!text.trim()){
+      setAiStatus("error", "Paste your AI’s reply in step 2 first — the whole thing, code block and all. Haven’t asked it yet? Tap <strong>Copy magic prompt</strong> above.");
+      $("quickPaste").focus();
+      return;
+    }
+    var stats = parseQuickReply(text);
+    if (!stats){
+      setAiStatus("error", "Hmm, we couldn’t find the JSON in that reply. Ask your AI: <strong>“Reply again with ONLY the JSON code block”</strong>, then paste the new reply here. Plain-text summaries won’t parse — the code block is the magic part.");
+      return;
+    }
+    acceptAiStats(stats,
+      "Quick mode ✓ Estimated by your own AI: <strong>~" + fmtNum(stats.chats) + " chats</strong>, " +
+      "<strong>~" + fmtNum(stats.messages) + " messages</strong>, busiest at <strong>" + esc(aiHourLabel(stats.busiestHour)) + "</strong>. " +
+      "Persona: <strong>" + esc(stats.persona.title) + " " + esc(stats.persona.emoji) + "</strong> · AI Aura <strong>" + stats.aura + "/100</strong>. Play it below — or drop an export anytime for exact numbers.");
+    var play = $("playAiBtn");
+    if (play) play.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $("quickGoBtn").addEventListener("click", runQuickMode);
+
+  /* ---- GitHub Wrapped (public API, no auth) ---- */
+  var ghStats = null;
+  function computeGithubStats(user, repos, events){
+    repos = Array.isArray(repos) ? repos : [];
+    events = Array.isArray(events) ? events : [];
+    var own = repos.filter(function(r){ return r && !r.fork; });
+    var stars = repos.reduce(function(a, r){ return a + (Number(r && r.stargazers_count) || 0); }, 0);
+    var forks = repos.reduce(function(a, r){ return a + (Number(r && r.forks_count) || 0); }, 0);
+    var langCounts = {};
+    repos.forEach(function(r){ if (r && r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1; });
+    var langs = Object.keys(langCounts).map(function(l){ return { lang: l, count: langCounts[l] }; })
+      .sort(function(a, b){ return b.count - a.count; });
+    var sorted = repos.filter(function(r){ return r && r.created_at; })
+      .slice().sort(function(a, b){ return new Date(a.created_at) - new Date(b.created_at); });
+    var created = user.created_at ? new Date(user.created_at) : null;
+    var ageYears = created ? Math.max(0, (Date.now() - created.getTime()) / 31557600000) : 0;
+    var nightEvents = 0, pushEvents = 0, weekendEvents = 0, hourCounts = [];
+    for (var hi = 0; hi < 24; hi++) hourCounts[hi] = 0;
+    events.forEach(function(e){
+      if (!e) return;
+      if (e.type === "PushEvent") pushEvents++;
+      if (e.created_at){
+        var ed = new Date(e.created_at);
+        hourCounts[ed.getHours()]++;
+        if (ed.getHours() < 5) nightEvents++;
+        if (ed.getDay() === 0 || ed.getDay() === 6) weekendEvents++;
+      }
+    });
+    var weekendPct = events.length ? Math.round(weekendEvents / events.length * 100) : 0;
+    var topRepoRaw = repos.slice().sort(function(a, b){
+      return (Number(b && b.stargazers_count) || 0) - (Number(a && a.stargazers_count) || 0);
+    })[0];
+    var nightPct = events.length ? Math.round(nightEvents / events.length * 100) : 0;
+    var persona;
+    if (nightPct >= 30 && events.length >= 5) persona = { title: "Night Committer", emoji: "🌙", line: "Your best code ships while the city sleeps. Git history doesn’t lie." };
+    else if (stars >= 100) persona = { title: "Star Collector", emoji: "⭐", line: "People bookmark your work. That’s not luck, that’s taste." };
+    else if (langs.length >= 5) persona = { title: "Polyglot", emoji: "🦎", line: "Five-plus languages deep. You don’t pick a stack, you collect them." };
+    else if (weekendPct >= 40 && events.length >= 8) persona = { title: "Weekend Warrior", emoji: "⚔️", line: "Saturday-you ships what weekday-you only planned. The graph proves it." };
+    else if (own.length >= 20 || pushEvents >= 10) persona = { title: "The Shipper", emoji: "🚀", line: "Repos out the door, again and again. Momentum is your love language." };
+    else if (ageYears >= 5) persona = { title: "Open Source OG", emoji: "🏛️", line: "Years on GitHub and still here. The green squares respect you." };
+    else persona = { title: "Rising Builder", emoji: "🌱", line: "Early chapters, real momentum. 2027 is where it compounds." };
+    var aura = Math.max(42, Math.min(99, Math.round(
+      44 + Math.min(18, Math.log10(stars + 1) * 9) + Math.min(12, own.length * 0.5) +
+      Math.min(10, (Number(user.followers) || 0) / 8) + Math.min(8, langs.length * 1.4) +
+      Math.min(7, events.length * 0.25)
+    )));
+    return {
+      login: cleanStr(user.login, 60), name: cleanStr(user.name, 60),
+      avatar: typeof user.avatar_url === "string" && /^https:\/\//.test(user.avatar_url) ? user.avatar_url : "",
+      followers: Number(user.followers) || 0, following: Number(user.following) || 0,
+      publicRepos: Number(user.public_repos) || repos.length,
+      ownRepos: own.length, stars: stars, forks: forks,
+      topLanguage: langs.length ? langs[0].lang : "—", languages: langs,
+      oldest: sorted.length ? cleanStr(sorted[0].name, 60) : "",
+      newest: sorted.length ? cleanStr(sorted[sorted.length - 1].name, 60) : "",
+      ageYears: Math.round(ageYears * 10) / 10,
+      recentEvents: events.length, pushEvents: pushEvents, nightPct: nightPct,
+      weekendPct: weekendPct, hourCounts: hourCounts,
+      topRepo: topRepoRaw ? { name: cleanStr(topRepoRaw.name, 60), stars: Number(topRepoRaw.stargazers_count) || 0 } : null,
+      contributions: [], contributionTotal: 0,
+      persona: persona, aura: aura
+    };
+  }
+  function ghCardHTML(g){
+    return '<div class="acard gcard"><div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
+      '<p class="ikicker">GITHUB · 2026 WRAPPED</p>' +
+      '<p class="iyear">2026</p><p class="iwrapped">WRAPPED</p>' +
+      '<span class="ai-orb" aria-hidden="true">' + esc(g.persona.emoji) + '</span>' +
+      '<p class="ipersona">' + esc(g.persona.title) + '</p>' +
+      '<p class="iera">@' + esc(g.login) + ' · MOSTLY ' + esc(String(g.topLanguage).toUpperCase()) + '</p>' +
+      '<div class="istats">' +
+        '<div><b>' + esc(shortNum(g.publicRepos)) + '</b><span>REPOS</span></div>' +
+        '<div><b>' + esc(shortNum(g.stars)) + '</b><span>STARS</span></div>' +
+        '<div><b>' + esc(shortNum(g.followers)) + '</b><span>FOLLOWERS</span></div>' +
+      '</div>' +
+      '<p class="iaura">GitHub Aura ' + g.aura + '/100</p>' +
+      '<p class="ifoot">2026 WRAPPED</p></div>';
+  }
+  function setGhStatus(kind, html){
+    var el = $("ghStatus");
+    el.className = "ai-status show " + kind;
+    el.innerHTML = html;
+  }
+  function renderGithub(g){
+    var caption = "My GitHub Wrapped 2026 🐙\n\n" + g.persona.emoji + " " + g.persona.title +
+      " · GitHub Aura " + g.aura + "/100\n" + g.publicRepos + " repos · " + g.stars +
+      " stars · mostly " + g.topLanguage + "\n\nGet yours: saimohantyy.github.io/2026-wrapped";
+    $("ghResult").innerHTML =
+      '<div class="gh-preview">' + ghCardHTML(g) + '</div>' +
+      '<div class="ai-stats-grid show">' +
+        [[fmtNum(g.publicRepos), "public repos · " + g.ownRepos + " original"],
+         [fmtNum(g.stars) + " ⭐", "stars earned · " + fmtNum(g.forks) + " forks"],
+         [g.topLanguage, "top language · " + g.languages.length + " languages"],
+         [g.ageYears + " yrs", "on GitHub · " + fmtNum(g.followers) + " followers"],
+         [fmtNum(g.recentEvents), "recent public events · " + g.pushEvents + " pushes"],
+         [g.newest || "—", "newest repo"]]
+        .map(function(c){ return '<div class="ai-stat"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>'; }).join("") +
+      '</div>' +
+      '<div class="gh-actions">' +
+        '<button class="btn btn-ai" id="playGhBtn" type="button">▶ Play my GitHub Wrapped</button>' +
+        '<button class="btn btn-ghost" id="downloadGhBtn" type="button">Download story PNG (1080 × 1920)</button>' +
+        '<a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(caption) + '" target="_blank" rel="noopener">WhatsApp caption</a>' +
+      '</div>';
+    $("playGhBtn").addEventListener("click", openGithubStory);
+    $("downloadGhBtn").addEventListener("click", function(){ downloadGithubPNG(this); });
+  }
+  var ghFetching = false;
+  function fetchGithubWrapped(){
+    if (ghFetching) return;
+    var raw = $("ghUser").value.trim().replace(/^@/, "")
+      .replace(/^https?:\/\/(www\.)?github\.com\//i, "").split(/[/?#]/)[0];
+    if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(raw)){
+      setGhStatus("error", "That GitHub username doesn’t look right — try just your handle, like <strong>@octocat</strong>, or paste your profile link.");
+      return;
+    }
+    ghFetching = true;
+    var btn = $("ghFetchBtn");
+    btn.disabled = true; btn.textContent = "Wrapping…";
+    setGhStatus("loading", "Fetching <strong>@" + esc(raw) + "</strong> from GitHub’s public API… no login needed.");
+    var base = "https://api.github.com/users/" + encodeURIComponent(raw);
+    function getJSON(url, optional){
+      return fetch(url, { headers: { "Accept": "application/vnd.github+json" } }).then(function(r){
+        if (r.status === 404) throw new Error("gh-404");
+        if (r.status === 403 || r.status === 429) throw new Error("gh-rate");
+        if (!r.ok){ if (optional) return []; throw new Error("gh-http"); }
+        return r.json();
+      }).catch(function(e){
+        if (optional && !(e && /gh-/.test(e.message))) return [];
+        throw e;
+      });
+    }
+    Promise.all([
+      getJSON(base),
+      getJSON(base + "/repos?per_page=100&sort=created&direction=asc", true),
+      getJSON(base + "/events/public?per_page=100", true),
+      fetch("https://github-contributions-api.jogruber.de/v4/" + encodeURIComponent(raw) + "?y=last")
+        .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    ]).then(function(parts){
+      ghStats = computeGithubStats(parts[0], parts[1], parts[2]);
+      var contrib = parts[3];
+      if (contrib && Array.isArray(contrib.contributions)){
+        ghStats.contributions = contrib.contributions;
+        ghStats.contributionTotal = contrib.contributions.reduce(function(a, d){
+          return a + (Number(d && d.count) || 0);
+        }, 0);
+      }
+      setGhStatus("ok", "Wrapped ✓ <strong>@" + esc(ghStats.login) + "</strong> is <strong>" +
+        esc(ghStats.persona.title) + " " + esc(ghStats.persona.emoji) + "</strong> · GitHub Aura <strong>" +
+        ghStats.aura + "/100</strong> · " + fmtNum(ghStats.stars) + " stars across " + fmtNum(ghStats.publicRepos) + " repos.");
+      renderGithub(ghStats);
+      burstConfetti(70);
+    }).catch(function(err){
+      var msg = String(err && err.message || err);
+      if (msg === "gh-404")
+        setGhStatus("error", "GitHub says <strong>@" + esc(raw) + "</strong> doesn’t exist — check the spelling and try again.");
+      else if (msg === "gh-rate")
+        setGhStatus("error", "GitHub’s free public limit hit for a bit (60 lookups/hour per network). Wait a few minutes and tap <strong>Wrap me</strong> again — no account needed, ever.");
+      else
+        setGhStatus("error", "Couldn’t reach GitHub just now — check your connection and tap <strong>Wrap me</strong> again.");
+    }).then(function(){
+      ghFetching = false;
+      btn.disabled = false; btn.textContent = "Wrap me";
+    });
+  }
+  $("ghFetchBtn").addEventListener("click", fetchGithubWrapped);
+  $("ghUser").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); fetchGithubWrapped(); }
+  });
+  function buildGithubSlides(g){
+    var slides = [];
+    function add(scene, ghost, dur, left, html){ slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html }); }
+    var maxNum = Math.max(g.publicRepos, g.stars, g.followers, 1);
+    add("intro", "GH", 5400, false,
+      '<p class="skicker anim" style="--d:0s">GITHUB · WRAPPED</p>' +
+      '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
+      '<p class="ssub anim" style="--d:.3s">@' + esc(g.login) + ', your year in public code — ' + g.ageYears + ' years on GitHub and counting.</p>' +
+      '<span class="tap-hint-pill anim" style="--d:.5s">Tap to begin →</span>');
+    add("numbers", "01", 6800, true,
+      '<p class="skicker anim" style="--d:0s">THE NUMBERS</p>' +
+      '<h2 class="anim" style="--d:.08s">You shipped.<br/>In public.</h2>' +
+      '<div class="num-bars">' +
+        numRow("PUBLIC REPOS", g.publicRepos, logBarWidth(g.publicRepos, maxNum), "b4", 0.22) +
+        numRow("STARS EARNED", g.stars, logBarWidth(g.stars, maxNum), "b5", 0.38) +
+        numRow("FOLLOWERS", g.followers, logBarWidth(g.followers, maxNum), "b3", 0.54) +
+      '</div>' +
+      storyChips([
+        "<b>" + g.ownRepos + "</b> original repos",
+        "<b>" + fmtNum(g.forks) + "</b> forks of your work",
+        g.oldest ? "first repo <b>" + esc(g.oldest) + "</b>" : "",
+        g.newest ? "newest <b>" + esc(g.newest) + "</b>" : ""
+      ], 0.78));
+    add("topics", "LANG", 6800, true,
+      '<p class="skicker anim" style="--d:0s">YOUR STACK</p>' +
+      '<h2 class="anim" style="--d:.08s">Mostly ' + esc(g.topLanguage) + '.</h2>' +
+      storyChips(g.languages.slice(0, 6).map(function(l){
+        return "<b>" + esc(l.lang) + "</b> × " + l.count;
+      }), 0.3) +
+      '<p class="num-note anim" style="--d:.6s">' + g.languages.length + ' languages across your public repos · ' +
+        g.recentEvents + ' recent public events' + (g.nightPct ? ' · ' + g.nightPct + '% after midnight' : '') + '.</p>');
+    add("persona", "★", 6200, true,
+      '<span class="persona-unlock anim" style="--d:0s">✦ GITHUB PERSONA UNLOCKED</span>' +
+      '<h2 class="persona-title">' + esc(g.persona.title) + '</h2>' +
+      '<p class="persona-line anim" style="--d:.75s">' + esc(g.persona.line) + '</p>');
+    add("aura", "AURA", 6200, false,
+      '<p class="skicker anim" style="--d:0s">GITHUB AURA SCORE</p>' +
+      '<div class="aura-ring-wrap anim" style="--d:.12s">' +
+        '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<stop offset="0%" stop-color="#79c0ff"/><stop offset="55%" stop-color="#2ee6a8"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>' +
+        '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle>' +
+        '<circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle></svg>' +
+        '<div class="aura-center"><span class="aura-score count-up" data-target="' + g.aura + '">0</span>' +
+        '<span class="aura-of">/ 100 GITHUB AURA</span></div>' +
+        '<span class="aura-emoji-badge" aria-hidden="true">' + esc(g.persona.emoji) + '</span></div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(g.aura)) + '</p>');
+    add("prediction", "2027", 7000, true,
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+      '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+      '<p class="pred-text anim" style="--d:.22s">In 2027, a repo you almost didn’t publish becomes the one strangers star first. Ship it anyway.</p>' +
+      '<p class="pred-user anim" style="--d:.5s">— FOR @' + esc(g.login.toUpperCase()) + '</p>');
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + ghCardHTML(g) + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s">' +
+        '<button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
+        '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button>' +
+      '</div>' +
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it and challenge a dev friend — username only, 10 seconds.</p>');
+    return finalizeSlides(slides);
+  }
+  function openGithubStory(){
+    if (!ghStats) return;
+    openStoryGeneric(buildGithubSlides(ghStats), "github",
+      "GitHub Wrapped · @" + ghStats.login + " · ", ghStats.aura);
+  }
+  function drawGithubPNG(g){
+    var W = 1080, H = 1920, PAD = 88, CW = W - PAD * 2, cx = W / 2;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    grad.addColorStop(0, "#0d1117"); grad.addColorStop(0.4, "#161b22");
+    grad.addColorStop(0.78, "#1f6feb"); grad.addColorStop(1, "#8957e5");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.1)";
+    ctx.beginPath(); ctx.arc(W - 40, 120, 340, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#79c0ff";
+    ctx.font = "800 30px Archivo, sans-serif";
+    ctx.fillText("GITHUB · 2026 WRAPPED", cx, 150);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 150px Archivo, sans-serif";
+    ctx.fillText("2026", cx, 310);
+    ctx.font = "900 92px Archivo, sans-serif";
+    ctx.fillText("WRAPPED", cx, 408);
+    ctx.font = "150px sans-serif";
+    ctx.fillText(g.persona.emoji, cx, 640);
+    ctx.fillStyle = "#dbeafe";
+    fitFont(ctx, g.persona.title, "900", "Archivo, sans-serif", 80, CW, 42);
+    ctx.fillText(g.persona.title, cx, 780);
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.font = "700 33px Archivo, sans-serif";
+    ctx.fillText("@" + g.login + " · MOSTLY " + String(g.topLanguage).toUpperCase(), cx, 845);
+    var panelY = 920, panelH = 216;
+    ctx.fillStyle = "rgba(0,0,0,.3)";
+    ctx.strokeStyle = "rgba(255,255,255,.32)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(PAD, panelY, CW, panelH, 36); else ctx.rect(PAD, panelY, CW, panelH);
+    ctx.fill(); ctx.stroke();
+    [[shortNum(g.publicRepos), "REPOS"], [shortNum(g.stars), "STARS"], [shortNum(g.followers), "FOLLOWERS"]]
+      .forEach(function(st, i){
+        var x = PAD + CW * (i + 0.5) / 3;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 64px Archivo, sans-serif";
+        ctx.fillText(st[0], x, panelY + 104);
+        ctx.fillStyle = "rgba(255,255,255,.78)";
+        ctx.font = "700 25px Archivo, sans-serif";
+        ctx.fillText(st[1], x, panelY + 158);
+      });
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 92px Archivo, sans-serif";
+    ctx.fillText("GitHub Aura " + g.aura + "/100", cx, 1300);
+    ctx.font = "600 37px Archivo, sans-serif";
+    ctx.fillText(auraLabel(g.aura), cx, 1380);
+    ctx.font = "italic 600 44px 'Cormorant Garamond', Georgia, serif";
+    var lines = wrapLines(ctx, g.persona.line, CW, 3), py = 1500;
+    lines.forEach(function(ln){ ctx.fillText(ln, cx, py); py += 54; });
+    ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, H - 130); ctx.lineTo(W - PAD, H - 130); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "700 28px Archivo, sans-serif";
+    ctx.fillText("2026 WRAPPED", cx, H - 76);
+    ctx.textAlign = "left";
+    return canvas;
+  }
+  function getGithubBlob(cb){ if (ghStats) canvasBlob(drawGithubPNG(ghStats), cb); }
+  function downloadGithubPNG(btn){
+    if (!ghStats) return;
+    if (btn) btn.disabled = true;
+    getGithubBlob(function(blob){
+      if (btn) btn.disabled = false;
+      downloadNamedBlob(blob, "github-wrapped-2026.png", btn);
+    });
+  }
+  function shareGithubPNG(){
+    shareNamedPNG(getGithubBlob, "github-wrapped-2026.png", "My GitHub Wrapped 2026",
+      "My GitHub Wrapped 2026 🐙 " + ghStats.persona.title + " · GitHub Aura " + ghStats.aura + "/100. Get yours: saimohantyy.github.io/2026-wrapped",
+      downloadGithubPNG);
+  }
+  window.__wrappedTest = { parseQuickReply: parseQuickReply, extractQuickJSON: extractQuickJSON, computeGithubStats: computeGithubStats, MAGIC_PROMPT: MAGIC_PROMPT };
+
+  /* ================= SOCIALS HUB =================
+     Backend contract (parent implements api/social.js):
+     GET https://2026-wrapped-api-saisibanshus-projects.vercel.app/api/social?platform=youtube|threads|x|lastfm&u=HANDLE
+     200 JSON, either flat or {ok:true,data:{...}}:
+       youtube: {username(handle),name,avatar,subscribers,videos,views,bio,
+                 topVideos:[{title,views,url,thumbnail}]}
+       threads|x:{username,name,avatar,followers,following,posts,bio,
+                 topPosts:[{text,likes,image,url}]}
+       lastfm:  {username,name,avatar,playcount,
+                 topArtists:[{name,playcount,image}],topTracks:[{name,artist,playcount,image}]}
+     Errors: non-200 or {ok:false,error:"..."} -> manual fields shown. */
+  var SOCIAL_API = "https://2026-wrapped-api-saisibanshus-projects.vercel.app/api/social";
+  var PLATFORMS = {
+    youtube: { label: "YouTube", emoji: "▶️", grad: ["#1a0505", "#7f1d1d", "#dc2626", "#f97316"],
+      kicker: "YOUTUBE · 2026 WRAPPED", statLabels: ["SUBSCRIBERS", "VIDEOS", "VIEWS"],
+      prediction: "In 2027, one video you almost didn’t upload becomes the one strangers find first. Post it." },
+    spotify: { label: "Music", emoji: "🎧", grad: ["#04150c", "#14532d", "#1db954", "#a3e635"],
+      kicker: "MUSIC · 2026 WRAPPED", statLabels: ["PLAYS", "TOP ARTISTS", "TOP TRACKS"],
+      prediction: "In 2027, a song finds you at exactly the right week and becomes the year’s theme. Again." },
+    threads: { label: "Threads", emoji: "🧵", grad: ["#0a0a0a", "#262626", "#525252", "#a3a3a3"],
+      kicker: "THREADS · 2026 WRAPPED", statLabels: ["FOLLOWERS", "POSTS", "FOLLOWING"],
+      prediction: "In 2027, a throwaway post becomes the one people screenshot. Keep posting the honest ones." },
+    x: { label: "X", emoji: "𝕏", grad: ["#000000", "#111827", "#1d4ed8", "#38bdf8"],
+      kicker: "X · 2026 WRAPPED", statLabels: ["FOLLOWERS", "POSTS", "FOLLOWING"],
+      prediction: "In 2027, your take ages well in public. Screenshot receipts included." }
+  };
+  var socialStats = {}, currentSocial = null, twinSides = [];
+
+  function registerTwinSide(side){
+    if (!side || !side.key) return;
+    twinSides = twinSides.filter(function(x){ return x.key !== side.key; });
+    twinSides.push(side);
+    renderHubTwin();
+  }
+  function renderHubTwin(){
+    var box = $("hubTwinBox");
+    if (!box) return;
+    var sides = twinSides.slice(-2);
+    if (sides.length < 2){
+      box.innerHTML = "<h3>✦ Digital Twin</h3><p class=\"twin-sub\">" +
+        (sides.length === 1
+          ? "One side ready: <strong>" + esc(sides[0].label) + " · " + esc(sides[0].persona) + "</strong>. Wrap any other platform — Insta, AI, GitHub, YouTube, Music, Threads or X — and your Twin unlocks."
+          : "Wrap any two platforms — Insta, AI, GitHub, YouTube, Music, Threads, X — and meet both yous in one Twin story.") +
+        "</p>";
+      return;
+    }
+    var score = Math.max(45, Math.min(99, Math.round((sides[0].aura + sides[1].aura) / 2 +
+      Math.min(9, Math.abs(sides[0].aura - sides[1].aura) / 6))));
+    box.innerHTML = "<h3>✦ Your Digital Twin</h3>" +
+      "<p class=\"twin-sub\">" + esc(sides[0].label) + " you vs " + esc(sides[1].label) + " you — Twin Score <strong>" + score + "/100</strong>.</p>" +
+      "<div class=\"twin-sides\">" + sides.map(function(sd, i){
+        return "<div class=\"twin-side " + (i ? "private" : "public") + "\"><span class=\"ts-label\">" +
+          esc(sd.label.toUpperCase()) + " YOU</span><p class=\"ts-persona\">" + esc(sd.persona) + " " + esc(sd.emoji) +
+          "</p><p class=\"ts-meta\">" + esc(sd.meta) + " · Aura " + sd.aura + "/100 ✓</p></div>";
+      }).join("") + "</div>" +
+      "<div class=\"twin-actions\"><button class=\"btn btn-twin\" id=\"hubTwinPlay\" type=\"button\">▶ Play my Digital Twin · " + score + "</button>" +
+      "<button class=\"btn btn-ghost\" id=\"hubTwinDownload\" type=\"button\">Download Twin PNG (1080 × 1920)</button></div>";
+    $("hubTwinPlay").addEventListener("click", openHubTwinStory);
+    $("hubTwinDownload").addEventListener("click", function(){ downloadHubTwinPNG(this); });
+  }
+  function hubTwinPair(){
+    var sides = twinSides.slice(-2);
+    if (sides.length < 2) return null;
+    return { sides: sides, score: Math.max(45, Math.min(99, Math.round((sides[0].aura + sides[1].aura) / 2 +
+      Math.min(9, Math.abs(sides[0].aura - sides[1].aura) / 6)))) };
+  }
+  function openHubTwinStory(){
+    var t = hubTwinPair(); if (!t) return;
+    var slides = [];
+    function add(scene, ghost, dur, left, html){ slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html }); }
+    add("twin", "TWIN", 5800, false,
+      '<p class="skicker anim" style="--d:0s">DIGITAL TWIN · 2026</p><h2 class="anim" style="--d:.1s">Two yous.<br/>One year.</h2>' +
+      '<p class="ssub anim" style="--d:.3s">' + esc(t.sides[0].label) + ' you meets ' + esc(t.sides[1].label) + ' you.</p>' +
+      '<span class="tap-hint-pill anim" style="--d:.5s">Tap to meet both →</span>');
+    add("persona", "VS", 7000, false,
+      '<p class="skicker anim" style="--d:0s">SIDE BY SIDE</p><div class="twin-vs anim" style="--d:.18s">' +
+      t.sides.map(function(sd, i){
+        return (i ? '<span class="vs-mid" aria-hidden="true">VS</span>' : '') +
+          '<div class="vs-side"><span class="vs-label">' + esc(sd.label.toUpperCase()) + ' YOU</span>' +
+          '<p class="vs-persona">' + esc(sd.persona) + ' ' + esc(sd.emoji) + '</p>' +
+          '<p class="vs-meta">' + esc(sd.meta) + '<br/>Aura ' + sd.aura + '</p></div>';
+      }).join("") + '</div>');
+    add("aura", "TWIN", 6200, false,
+      '<p class="skicker anim" style="--d:0s">TWIN SCORE</p><div class="aura-ring-wrap anim" style="--d:.12s">' +
+      '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#fd1d1d"/><stop offset="50%" stop-color="#c026d3"/><stop offset="100%" stop-color="#2ee6a8"/></linearGradient></defs>' +
+      '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle><circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle></svg>' +
+      '<div class="aura-center"><span class="aura-score count-up" data-target="' + t.score + '">0</span><span class="aura-of">/ 100 TWIN SCORE</span></div>' +
+      '<span class="aura-emoji-badge" aria-hidden="true">✦</span></div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(t.score)) + '</p>');
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR TWIN CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + hubTwinCardHTML(t) + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s"><button class="btn btn-white" id="storyDownloadBtn" type="button">Download Twin PNG</button>' +
+      '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button></div>');
+    openStoryGeneric(finalizeSlides(slides), "socialtwin", "Digital Twin · ", t.score);
+  }
+  function hubTwinCardHTML(t){
+    return '<div class="acard" style="background:linear-gradient(165deg,#3b1470,#fd1d1d 48%,#065f46 105%)"><div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
+      '<p class="ikicker">DIGITAL TWIN · 2026</p><p class="iyear">2026</p><p class="iwrapped">TWIN</p>' +
+      t.sides.map(function(sd){
+        return '<p class="ipersona" style="font-size:5cqw;margin-top:3cqw">' + esc(sd.persona) + ' ' + esc(sd.emoji) + '</p>' +
+          '<p class="iera">' + esc(sd.label.toUpperCase()) + ' YOU · AURA ' + sd.aura + '</p>';
+      }).join("") +
+      '<p class="iaura">Twin Score ' + t.score + '/100</p><p class="ifoot">2026 WRAPPED</p></div>';
+  }
+  function drawHubTwinPNG(){
+    var t = hubTwinPair(); if (!t) return null;
+    var W = 1080, H = 1920, cx = W / 2;
+    var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, W * 0.6, H);
+    grad.addColorStop(0, "#3b1470"); grad.addColorStop(0.5, "#fd1d1d"); grad.addColorStop(1, "#065f46");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center"; ctx.fillStyle = "#ffe9a8";
+    ctx.font = "800 30px Archivo, sans-serif"; ctx.fillText("DIGITAL TWIN · 2026", cx, 170);
+    ctx.fillStyle = "#fff"; ctx.font = "900 140px Archivo, sans-serif"; ctx.fillText("2026", cx, 330);
+    ctx.font = "900 92px Archivo, sans-serif"; ctx.fillText("TWIN", cx, 440);
+    var y = 640;
+    t.sides.forEach(function(sd){
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "800 28px Archivo, sans-serif";
+      ctx.fillText(sd.label.toUpperCase() + " YOU", cx, y);
+      ctx.fillStyle = "#fff";
+      fitFont(ctx, sd.persona + " " + sd.emoji, "900", "Archivo, sans-serif", 76, 904, 40);
+      ctx.fillText(sd.persona + " " + sd.emoji, cx, y + 92);
+      ctx.font = "600 34px Archivo, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.fillText(sd.meta + " · Aura " + sd.aura, cx, y + 152);
+      y += 330;
+    });
+    ctx.fillStyle = "#fff"; ctx.font = "900 96px Archivo, sans-serif";
+    ctx.fillText("Twin Score " + t.score + "/100", cx, y + 80);
+    ctx.font = "700 28px Archivo, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.fillText("2026 WRAPPED", cx, H - 76);
+    return canvas;
+  }
+  function getHubTwinBlob(cb){ var c = drawHubTwinPNG(); if (c) canvasBlob(c, cb); }
+  function downloadHubTwinPNG(btn){
+    if (btn) btn.disabled = true;
+    getHubTwinBlob(function(blob){
+      if (btn) btn.disabled = false;
+      downloadNamedBlob(blob, "digital-twin-2026.png", btn);
+    });
+  }
+  function shareHubTwinPNG(){
+    var t = hubTwinPair(); if (!t) return;
+    shareNamedPNG(getHubTwinBlob, "digital-twin-2026.png", "My Digital Twin 2026",
+      "My Digital Twin 2026 ✦ Twin Score " + t.score + "/100. Get yours: saimohantyy.github.io/2026-wrapped",
+      downloadHubTwinPNG);
+  }
+
+  /* generic social stats -> persona/aura/card/story/PNG */
+  function socialPersona(platform, d){
+    var f = d.stats[0] || 0, posts = d.stats[1] || 0;
+    if (platform === "youtube"){
+      if (f >= 100000) return { title: "Channel Royalty", emoji: "👑", line: "Six figures of subscribers. The algorithm works for you now." };
+      if (posts >= 100) return { title: "Upload Machine", emoji: "🎬", line: "Triple-digit uploads. Consistency is your whole personality, respectfully." };
+      if ((d.stats[2] || 0) >= 1000000) return { title: "Million-View Energy", emoji: "🔥", line: "Your views have commas. Plural." };
+      return { title: "Rising Creator", emoji: "🌱", line: "Early chapters, real momentum. The breakout video is loading." };
+    }
+    if (platform === "spotify"){
+      if (f >= 10000) return { title: "Scrobble Royalty", emoji: "👑", line: "Five figures of plays. Your ears have a full-time job." };
+      if (d.topItem && /lofi|chill|jazz/i.test(d.topItem)) return { title: "Certified Chill", emoji: "🌙", line: "Your year sounded like a rainy window and good decisions." };
+      return { title: "On Repeat", emoji: "🔁", line: "You found your sound and stayed loyal. Taste: consistent." };
+    }
+    if (f >= 50000) return { title: "Timeline Royalty", emoji: "👑", line: "Your posts move timelines. Handle with care." };
+    if (posts >= 500) return { title: "Posting Machine", emoji: "⚡", line: "The feed is your diary and we are all subscribed." };
+    if (f > 0 && (d.stats[2] || 0) > f * 3) return { title: "Professional Lurker", emoji: "👀", line: "You follow everyone, post rarely, know everything." };
+    return { title: "Quiet Icon", emoji: "✨", line: "Low volume, high signal. The timeline respects it." };
+  }
+  function computeSocialStats(platform, raw){
+    raw = raw || {};
+    var cfg = PLATFORMS[platform];
+    var stats, topItem = "", topList = [];
+    if (platform === "youtube"){
+      stats = [clampNum(raw.subscribers != null ? raw.subscribers : raw.subs, 0, 1e9, 0),
+               clampNum(raw.videos, 0, 1e6, 0),
+               clampNum(raw.views, 0, 1e12, 0)];
+      topList = (Array.isArray(raw.topVideos) ? raw.topVideos : []).slice(0, 5).map(function(v){
+        return { title: cleanStr(v && (v.title || v.name), 90), meta: v && v.views ? fmtNum(clampNum(v.views, 0, 1e12, 0)) + " views" : "" };
+      }).filter(function(v){ return v.title; });
+      topItem = topList.length ? topList[0].title : cleanStr(raw.topVideo || raw.top, 90);
+    } else if (platform === "spotify"){
+      var artists = (Array.isArray(raw.topArtists) ? raw.topArtists : []).slice(0, 5);
+      var tracks = (Array.isArray(raw.topTracks) ? raw.topTracks : []).slice(0, 5);
+      stats = [clampNum(raw.playcount != null ? raw.playcount : raw.plays, 0, 1e9, 0),
+               artists.length || (raw.topArtist ? 1 : 0),
+               tracks.length || (raw.topSong ? 1 : 0)];
+      topList = artists.map(function(a){
+        return { title: cleanStr(typeof a === "string" ? a : a && a.name, 70),
+                 meta: a && a.playcount ? fmtNum(clampNum(a.playcount, 0, 1e9, 0)) + " plays" : "" };
+      }).filter(function(a){ return a.title; });
+      topItem = cleanStr(raw.topArtist, 70) || (topList.length ? topList[0].title : "");
+      var song = cleanStr(raw.topSong, 90) ||
+        (tracks.length ? cleanStr((tracks[0].name || "") + (tracks[0].artist ? " — " + tracks[0].artist : ""), 90) : "");
+      if (song) topList = [{ title: "🎵 " + song, meta: "top track" }].concat(topList);
+    } else {
+      stats = [clampNum(raw.followers, 0, 1e9, 0),
+               clampNum(raw.posts, 0, 1e7, 0),
+               clampNum(raw.following, 0, 1e7, 0)];
+      topList = (Array.isArray(raw.topPosts) ? raw.topPosts : []).slice(0, 5).map(function(p){
+        return { title: cleanStr(p && (p.text || p.title), 120),
+                 meta: p && p.likes ? fmtNum(clampNum(p.likes, 0, 1e9, 0)) + " likes" : "" };
+      }).filter(function(p){ return p.title; });
+      topItem = topList.length ? topList[0].title : cleanStr(raw.topPost || raw.top, 120);
+    }
+    var d = {
+      platform: platform, label: cfg.label,
+      username: cleanStr(raw.username || raw.handle, 80).replace(/^@/, ""),
+      name: cleanStr(raw.name, 70),
+      avatar: typeof raw.avatar === "string" && /^https:\/\//.test(raw.avatar) ? raw.avatar : "",
+      bio: cleanStr(raw.bio, 180), stats: stats, topItem: topItem, topList: topList,
+      manual: !!raw.manual
+    };
+    d.persona = socialPersona(platform, d);
+    d.aura = Math.max(42, Math.min(99, Math.round(
+      46 + Math.min(20, Math.log10(stats[0] + 1) * 4.2) +
+      Math.min(14, Math.log10(stats[1] + 1) * 5) +
+      Math.min(10, Math.log10((stats[2] || 0) + 1) * 2.4) +
+      Math.min(6, topList.length * 1.2))));
+    d.prediction = cfg.prediction;
+    return d;
+  }
+  function socialCardHTML(d){
+    var cfg = PLATFORMS[d.platform];
+    return '<div class="acard" style="background:linear-gradient(160deg,' + cfg.grad.join(",") + ')">' +
+      '<div class="iorb iorb1"></div><div class="iorb iorb2"></div>' +
+      '<p class="ikicker">' + esc(cfg.kicker) + '</p>' +
+      '<p class="iyear">2026</p><p class="iwrapped">WRAPPED</p>' +
+      '<span class="ai-orb" aria-hidden="true">' + esc(d.persona.emoji) + '</span>' +
+      '<p class="ipersona">' + esc(d.persona.title) + '</p>' +
+      '<p class="iera">' + esc(d.username ? "@" + d.username : d.name || cfg.label) +
+        (d.topItem ? ' · ' + esc(d.topItem.slice(0, 42).toUpperCase()) : '') + '</p>' +
+      '<div class="istats">' + d.stats.map(function(v, i){
+        return '<div><b>' + esc(shortNum(v)) + '</b><span>' + esc(cfg.statLabels[i]) + '</span></div>';
+      }).join("") + '</div>' +
+      '<p class="iaura">' + esc(cfg.label) + ' Aura ' + d.aura + '/100</p>' +
+      '<p class="ifoot">2026 WRAPPED</p></div>';
+  }
+  var SOCIAL_UI = {
+    youtube: { status: "ytStatus", result: "ytResult", input: "ytUser", fetch: "ytFetchBtn", api: "youtube" },
+    spotify: { status: "spStatus", result: "spResult", input: "spUser", fetch: "spFetchBtn", api: "lastfm" },
+    threads: { status: "thStatus", result: "thResult", input: "thUser", fetch: "thFetchBtn", api: "threads" },
+    x: { status: "xStatus", result: "xResult", input: "xUser", fetch: "xFetchBtn", api: "x" }
+  };
+  function setSocialStatus(platform, kind, html){
+    var el = $(SOCIAL_UI[platform].status);
+    el.className = "ai-status show " + kind;
+    el.innerHTML = html;
+  }
+  function acceptSocial(platform, d, statusHtml){
+    socialStats[platform] = d;
+    currentSocial = d;
+    registerTwinSide({ key: platform, label: d.label, persona: d.persona.title, emoji: d.persona.emoji,
+      aura: d.aura, meta: (d.username ? "@" + d.username + " · " : "") + shortNum(d.stats[0]) + " " +
+        PLATFORMS[platform].statLabels[0].toLowerCase() });
+    setSocialStatus(platform, "ok", statusHtml);
+    var cfg = PLATFORMS[platform];
+    var caption = "My " + cfg.label + " Wrapped 2026 " + cfg.emoji + "\n\n" + d.persona.emoji + " " +
+      d.persona.title + " · " + cfg.label + " Aura " + d.aura + "/100\n" +
+      d.stats.map(function(v, i){ return fmtNum(v) + " " + cfg.statLabels[i].toLowerCase(); }).join(" · ") +
+      "\n\nGet yours: saimohantyy.github.io/2026-wrapped";
+    $(SOCIAL_UI[platform].result).innerHTML =
+      '<div class="gh-preview">' + socialCardHTML(d) + '</div>' +
+      '<div class="gh-actions">' +
+      '<button class="btn btn-ai" type="button" data-social-play="' + platform + '">▶ Play my ' + esc(cfg.label) + ' Wrapped</button>' +
+      '<button class="btn btn-ghost" type="button" data-social-download="' + platform + '">Download story PNG (1080 × 1920)</button>' +
+      '<a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(caption) + '" target="_blank" rel="noopener">WhatsApp caption</a></div>';
+    burstConfetti(70);
+  }
+  document.addEventListener("click", function(e){
+    var play = e.target.closest ? e.target.closest("[data-social-play]") : null;
+    var dl = e.target.closest ? e.target.closest("[data-social-download]") : null;
+    if (play){ currentSocial = socialStats[play.getAttribute("data-social-play")]; openSocialStory(); }
+    if (dl){ currentSocial = socialStats[dl.getAttribute("data-social-download")]; downloadSocialPNG(dl); }
+  });
+  function parseSocialHandle(platform, raw){
+    var v = String(raw || "").trim();
+    if (platform === "spotify" && /open\.spotify\.com/i.test(v)) return { spotifyLink: v };
+    v = v.replace(/^https?:\/\/(www\.)?(youtube\.com|threads\.net|threads\.com|x\.com|twitter\.com|last\.fm\/user)\//i, "");
+    v = v.split(/[/?#]/)[0].replace(/^@/, "");
+    return { handle: v };
+  }
+  var socialFetching = {};
+  function fetchSocial(platform){
+    if (socialFetching[platform]) return;
+    var ui = SOCIAL_UI[platform], cfg = PLATFORMS[platform];
+    var parsed = parseSocialHandle(platform, $(ui.input).value);
+    if (parsed.spotifyLink){
+      setSocialStatus(platform, "ok", "Spotify link noted ✓ Now type your <strong>top artist and song</strong> below and tap <strong>Make my Music Wrapped</strong> — or use a Last.fm username for real listening data.");
+      $("spArtist").focus();
+      return;
+    }
+    var handle = parsed.handle;
+    if (!handle || !/^[A-Za-z0-9._-]{1,60}$/.test(handle)){
+      setSocialStatus(platform, "error", "That doesn’t look like a " + esc(cfg.label) + " handle — try just your username" +
+        (platform === "youtube" ? " like <strong>@yourchannel</strong>" : "") + ", or type your numbers below.");
+      return;
+    }
+    socialFetching[platform] = true;
+    var btn = $(ui.fetch);
+    btn.disabled = true; btn.textContent = "Wrapping…";
+    setSocialStatus(platform, "loading", "Fetching <strong>@" + esc(handle) + "</strong>… public data only, no login.");
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
+    fetch(SOCIAL_API + "?platform=" + encodeURIComponent(ui.api) + "&u=" + encodeURIComponent(handle),
+      ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){
+        return r.json().catch(function(){ return null; }).then(function(data){
+          if (!r.ok || !data || data.ok === false) throw new Error("social-" + r.status);
+          return data.data && typeof data.data === "object" ? data.data : data;
+        });
+      })
+      .then(function(raw){
+        if (!raw.username && !raw.handle) raw.username = handle;
+        var d = computeSocialStats(platform, raw);
+        acceptSocial(platform, d, "Wrapped ✓ <strong>" + esc(d.username ? "@" + d.username : d.name) +
+          "</strong> is <strong>" + esc(d.persona.title) + " " + esc(d.persona.emoji) + "</strong> · " +
+          esc(cfg.label) + " Aura <strong>" + d.aura + "/100</strong>.");
+      })
+      .catch(function(){
+        setSocialStatus(platform, "error", "Couldn’t fetch that " + esc(cfg.label) +
+          " profile just now — check the handle, or type your numbers below and your Wrapped still works.");
+      })
+      .then(function(){
+        if (timer) clearTimeout(timer);
+        socialFetching[platform] = false;
+        btn.disabled = false; btn.textContent = "Wrap me";
+      });
+  }
+  function numVal(id){ var el = $(id); var n = el ? parseFloat(el.value) : NaN; return isFinite(n) && n >= 0 ? n : 0; }
+  function manualSocial(platform){
+    var handle = parseSocialHandle(platform, $(SOCIAL_UI[platform].input).value).handle || "";
+    var raw = { username: handle, manual: true };
+    if (platform === "youtube"){
+      raw.subscribers = numVal("ytSubs"); raw.videos = numVal("ytVideos");
+      raw.views = numVal("ytViews"); raw.topVideo = $("ytTop").value;
+    } else if (platform === "spotify"){
+      raw.topArtist = $("spArtist").value; raw.topSong = $("spSong").value;
+      raw.playcount = numVal("spPlays");
+      if (!raw.topArtist.trim() && !raw.topSong.trim()){
+        setSocialStatus(platform, "error", "Type your <strong>top artist or top song</strong> first — that’s the heart of your Music Wrapped.");
+        return;
+      }
+    } else if (platform === "threads"){
+      raw.followers = numVal("thFollowers"); raw.following = numVal("thFollowing"); raw.posts = numVal("thPosts");
+    } else {
+      raw.followers = numVal("xFollowers"); raw.following = numVal("xFollowing"); raw.posts = numVal("xPosts");
+    }
+    var d = computeSocialStats(platform, raw);
+    acceptSocial(platform, d, "Wrapped ✓ <strong>" + esc(d.persona.title) + " " + esc(d.persona.emoji) +
+      "</strong> · " + esc(PLATFORMS[platform].label) + " Aura <strong>" + d.aura + "/100</strong>. Play it below.");
+  }
+  ["youtube", "spotify", "threads", "x"].forEach(function(platform){
+    $(SOCIAL_UI[platform].fetch).addEventListener("click", function(){ fetchSocial(platform); });
+    $(SOCIAL_UI[platform].input).addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); fetchSocial(platform); }
+    });
+  });
+  $("ytManualBtn").addEventListener("click", function(){ manualSocial("youtube"); });
+  $("spManualBtn").addEventListener("click", function(){ manualSocial("spotify"); });
+  $("thManualBtn").addEventListener("click", function(){ manualSocial("threads"); });
+  $("xManualBtn").addEventListener("click", function(){ manualSocial("x"); });
+
+  /* hub chips */
+  var SOCIAL_PANELS = { github: "socialPanelGithub", youtube: "socialPanelYoutube",
+    spotify: "socialPanelSpotify", threads: "socialPanelThreads", x: "socialPanelX" };
+  document.querySelectorAll("#socialChips .chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var key = chip.getAttribute("data-social");
+      if (key === "insta" || key === "ai"){
+        setMode(key);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      document.querySelectorAll("#socialChips .chip").forEach(function(c){
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      Object.keys(SOCIAL_PANELS).forEach(function(k){
+        $(SOCIAL_PANELS[k]).hidden = k !== key;
+      });
+    });
+  });
+  renderHubTwin();
+
+  function buildSocialSlides(d){
+    var cfg = PLATFORMS[d.platform], slides = [];
+    function add(scene, ghost, dur, left, html){ slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html }); }
+    var maxNum = Math.max.apply(null, d.stats.concat([1]));
+    add("intro", cfg.label.toUpperCase().slice(0, 4), 5400, false,
+      '<p class="skicker anim" style="--d:0s">' + esc(cfg.kicker) + '</p>' +
+      '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
+      (d.avatar ? '<span class="anim" style="--d:.2s;display:block"><img src="' + esc(d.avatar) + '" alt="" style="width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);margin-top:22px" /></span>' : '') +
+      '<p class="ssub anim" style="--d:.35s">' + esc(d.name || (d.username ? "@" + d.username : cfg.label)) +
+        ', your year on ' + esc(cfg.label) + ', scene by scene.</p>' +
+      '<span class="tap-hint-pill anim" style="--d:.55s">Tap to begin →</span>');
+    add("numbers", "01", 6800, true,
+      '<p class="skicker anim" style="--d:0s">THE NUMBERS</p><h2 class="anim" style="--d:.08s">Your year,<br/>counted.</h2>' +
+      '<div class="num-bars">' + d.stats.map(function(v, i){
+        return numRow(cfg.statLabels[i], v, logBarWidth(v, maxNum), ["b4", "b5", "b3"][i], 0.22 + i * 0.16);
+      }).join("") + '</div>' +
+      (d.bio ? '<p class="num-note anim" style="--d:.85s">“' + esc(d.bio) + '”</p>' : ''));
+    if (d.topList.length || d.topItem){
+      add("topics", "TOP", 6800, true,
+        '<p class="skicker anim" style="--d:0s">' + (d.platform === "spotify" ? "ON REPEAT" : "YOUR TOP") + '</p>' +
+        '<h2 class="anim" style="--d:.08s">' + esc((d.topItem || "Your highlight").slice(0, 64)) + '</h2>' +
+        storyChips(d.topList.slice(0, 5).map(function(t){
+          return "<b>" + esc(t.title.slice(0, 48)) + "</b>" + (t.meta ? " · " + esc(t.meta) : "");
+        }), 0.35));
+    }
+    add("persona", "★", 6200, true,
+      '<span class="persona-unlock anim" style="--d:0s">✦ ' + esc(cfg.label.toUpperCase()) + ' PERSONA UNLOCKED</span>' +
+      '<h2 class="persona-title">' + esc(d.persona.title) + '</h2>' +
+      '<p class="persona-line anim" style="--d:.75s">' + esc(d.persona.line) + '</p>');
+    add("aura", "AURA", 6200, false,
+      '<p class="skicker anim" style="--d:0s">' + esc(cfg.label.toUpperCase()) + ' AURA SCORE</p>' +
+      '<div class="aura-ring-wrap anim" style="--d:.12s">' +
+      '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#f2c14e"/><stop offset="55%" stop-color="#fd1d1d"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>' +
+      '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle><circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle></svg>' +
+      '<div class="aura-center"><span class="aura-score count-up" data-target="' + d.aura + '">0</span>' +
+      '<span class="aura-of">/ 100 ' + esc(cfg.label.toUpperCase()) + ' AURA</span></div>' +
+      '<span class="aura-emoji-badge" aria-hidden="true">' + esc(d.persona.emoji) + '</span></div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(d.aura)) + '</p>');
+    add("prediction", "2027", 7000, true,
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+      '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+      '<p class="pred-text anim" style="--d:.22s">' + esc(d.prediction) + '</p>' +
+      '<p class="pred-user anim" style="--d:.5s">— FOR ' + esc((d.username ? "@" + d.username : d.persona.title).toUpperCase()) + '</p>');
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + socialCardHTML(d) + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s"><button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
+      '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button></div>' +
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it, then wrap another platform and meet your Digital Twin.</p>');
+    return finalizeSlides(slides);
+  }
+  function openSocialStory(){
+    if (!currentSocial) return;
+    openStoryGeneric(buildSocialSlides(currentSocial), "social",
+      PLATFORMS[currentSocial.platform].label + " Wrapped · ", currentSocial.aura);
+  }
+  function drawSocialPNG(d){
+    var cfg = PLATFORMS[d.platform];
+    var W = 1080, H = 1920, PAD = 88, CW = W - PAD * 2, cx = W / 2;
+    var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    cfg.grad.forEach(function(c, i){ grad.addColorStop(i / (cfg.grad.length - 1), c); });
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.1)";
+    ctx.beginPath(); ctx.arc(W - 40, 120, 340, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.font = "800 30px Archivo, sans-serif"; ctx.fillText(cfg.kicker, cx, 150);
+    ctx.fillStyle = "#fff"; ctx.font = "900 150px Archivo, sans-serif"; ctx.fillText("2026", cx, 310);
+    ctx.font = "900 92px Archivo, sans-serif"; ctx.fillText("WRAPPED", cx, 408);
+    ctx.font = "150px sans-serif"; ctx.fillText(d.persona.emoji, cx, 640);
+    fitFont(ctx, d.persona.title, "900", "Archivo, sans-serif", 80, CW, 42);
+    ctx.fillText(d.persona.title, cx, 780);
+    ctx.font = "700 33px Archivo, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.92)";
+    var era = (d.username ? "@" + d.username : d.name || cfg.label) +
+      (d.topItem ? " · " + d.topItem.slice(0, 34).toUpperCase() : "");
+    while (ctx.measureText(era).width > CW && era.length > 8) era = era.slice(0, -2);
+    ctx.fillText(era, cx, 845);
+    var panelY = 920, panelH = 216;
+    ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.strokeStyle = "rgba(255,255,255,.32)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(PAD, panelY, CW, panelH, 36); else ctx.rect(PAD, panelY, CW, panelH);
+    ctx.fill(); ctx.stroke();
+    d.stats.forEach(function(v, i){
+      var x = PAD + CW * (i + 0.5) / 3;
+      ctx.fillStyle = "#fff"; ctx.font = "900 64px Archivo, sans-serif";
+      ctx.fillText(shortNum(v), x, panelY + 104);
+      ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = "700 25px Archivo, sans-serif";
+      ctx.fillText(cfg.statLabels[i], x, panelY + 158);
+    });
+    ctx.fillStyle = "#fff"; ctx.font = "900 92px Archivo, sans-serif";
+    ctx.fillText(cfg.label + " Aura " + d.aura + "/100", cx, 1300);
+    ctx.font = "600 37px Archivo, sans-serif"; ctx.fillText(auraLabel(d.aura), cx, 1380);
+    ctx.font = "italic 600 44px 'Cormorant Garamond', Georgia, serif";
+    var lines = wrapLines(ctx, d.prediction, CW, 3), py = 1500;
+    lines.forEach(function(ln){ ctx.fillText(ln, cx, py); py += 54; });
+    ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, H - 130); ctx.lineTo(W - PAD, H - 130); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "700 28px Archivo, sans-serif";
+    ctx.fillText("2026 WRAPPED", cx, H - 76);
+    return canvas;
+  }
+  function getSocialBlob(cb){ if (currentSocial) canvasBlob(drawSocialPNG(currentSocial), cb); }
+  function downloadSocialPNG(btn){
+    if (!currentSocial) return;
+    if (btn) btn.disabled = true;
+    getSocialBlob(function(blob){
+      if (btn) btn.disabled = false;
+      downloadNamedBlob(blob, currentSocial.platform + "-wrapped-2026.png", btn);
+    });
+  }
+  function shareSocialPNG(){
+    if (!currentSocial) return;
+    shareNamedPNG(getSocialBlob, currentSocial.platform + "-wrapped-2026.png",
+      "My " + PLATFORMS[currentSocial.platform].label + " Wrapped 2026",
+      "My " + PLATFORMS[currentSocial.platform].label + " Wrapped 2026 · Aura " + currentSocial.aura +
+        "/100. Get yours: saimohantyy.github.io/2026-wrapped",
+      downloadSocialPNG);
+  }
+
+  /* ---- GitHub excellence: heatmap, rhythm, top repo (overrides) ---- */
+  function ghHeatmapHTML(g){
+    var days = (g.contributions || []).slice(-364);
+    if (!days.length) return "";
+    var cells = days.map(function(d){
+      var lvl = Math.max(0, Math.min(4, Number(d.level) || 0));
+      return '<i class="heat-' + lvl + '" title="' + esc(d.date) + ': ' + (Number(d.count) || 0) + '"></i>';
+    }).join("");
+    return '<div class="heatmap" aria-hidden="true">' + cells + '</div>';
+  }
+  function buildGithubSlides(g){
+    var slides = [];
+    function add(scene, ghost, dur, left, html){ slides.push({ scene: scene, ghost: ghost, dur: dur, left: left, html: html }); }
+    var maxNum = Math.max(g.publicRepos, g.stars, g.followers, 1);
+    add("intro", "GH", 5400, false,
+      '<p class="skicker anim" style="--d:0s">GITHUB · WRAPPED</p>' +
+      '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
+      (g.avatar ? '<span class="anim" style="--d:.2s;display:block"><img src="' + esc(g.avatar) + '" alt="" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.75);margin-top:22px" /></span>' : '') +
+      '<p class="ssub anim" style="--d:.35s">@' + esc(g.login) + (g.name ? ' · ' + esc(g.name) : '') +
+        ' — ' + g.ageYears + ' years on GitHub, and 2026 had receipts.</p>' +
+      '<span class="tap-hint-pill anim" style="--d:.55s">Tap to begin →</span>');
+    add("numbers", "01", 6800, true,
+      '<p class="skicker anim" style="--d:0s">THE NUMBERS</p><h2 class="anim" style="--d:.08s">You shipped.<br/>In public.</h2>' +
+      '<div class="num-bars">' +
+        numRow("PUBLIC REPOS", g.publicRepos, logBarWidth(g.publicRepos, maxNum), "b4", 0.22) +
+        numRow("STARS EARNED", g.stars, logBarWidth(g.stars, maxNum), "b5", 0.38) +
+        numRow("FOLLOWERS", g.followers, logBarWidth(g.followers, maxNum), "b3", 0.54) +
+      '</div>' + storyChips([
+        "<b>" + g.ownRepos + "</b> original repos",
+        "<b>" + fmtNum(g.forks) + "</b> forks of your work",
+        g.topRepo ? "top repo <b>" + esc(g.topRepo.name) + "</b> · ⭐ " + fmtNum(g.topRepo.stars) : "",
+        g.newest ? "newest <b>" + esc(g.newest) + "</b>" : ""
+      ], 0.78));
+    if (g.contributions && g.contributions.length){
+      add("rhythm", "▦", 7000, true,
+        '<p class="skicker anim" style="--d:0s">CONTRIBUTIONS</p>' +
+        '<h2 class="anim" style="--d:.08s"><span class="count-up" data-target="' + g.contributionTotal + '">0</span> contributions.</h2>' +
+        '<div class="anim" style="--d:.3s">' + ghHeatmapHTML(g) + '</div>' +
+        '<p class="num-note anim" style="--d:.6s">Every green square is a day you showed up. The streaks don’t lie.</p>');
+    }
+    var maxLang = g.languages.length ? g.languages[0].count : 1;
+    add("topics", "LANG", 6800, true,
+      '<p class="skicker anim" style="--d:0s">YOUR STACK</p><h2 class="anim" style="--d:.08s">Mostly ' + esc(g.topLanguage) + '.</h2>' +
+      '<div class="topic-bars">' + g.languages.slice(0, 5).map(function(l, i){
+        return '<div class="topic-row anim" style="--d:' + (0.22 + i * 0.14) + 's">' +
+          '<div class="num-top"><span class="num-label">' + esc(l.lang.toUpperCase()) + '</span>' +
+          '<span class="num-value">' + l.count + ' repos</span></div>' +
+          '<div class="bar-track"><div class="bar-fill ' + ["b4","b5","b1","b2","b3"][i % 5] +
+          '" data-w="' + Math.max(8, Math.round(l.count / maxLang * 100)) + '"></div></div></div>';
+      }).join("") + '</div>' +
+      '<p class="num-note anim" style="--d:.95s">' + g.languages.length + ' languages across your public repos.</p>');
+    var maxHour = Math.max.apply(null, (g.hourCounts || [1]).concat([1]));
+    var peakHour = (g.hourCounts || []).indexOf(maxHour);
+    add("rhythm", "2AM", 6800, true,
+      '<p class="skicker anim" style="--d:0s">CODING RHYTHM</p>' +
+      '<h2 class="anim" style="--d:.08s">Peak push: ' + esc(aiHourLabel(Math.max(0, peakHour))) + '.</h2>' +
+      '<div class="hour-chart anim" style="--d:.24s" aria-hidden="true">' +
+        (g.hourCounts || []).map(function(c, hh){
+          var pct = Math.max(4, Math.round(c / maxHour * 100));
+          return '<i class="' + (hh === peakHour ? "peak" : hh < 5 ? "night" : "") + '" style="height:' + pct + '%"></i>';
+        }).join("") + '</div>' +
+      '<div class="hour-labels anim" style="--d:.4s"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>' +
+      '<p class="num-note anim" style="--d:.55s">' + g.recentEvents + ' recent public events · ' + g.pushEvents +
+        ' pushes · ' + g.nightPct + '% after midnight · ' + (g.weekendPct || 0) + '% on weekends.</p>');
+    add("persona", "★", 6200, true,
+      '<span class="persona-unlock anim" style="--d:0s">✦ GITHUB PERSONA UNLOCKED</span>' +
+      '<h2 class="persona-title">' + esc(g.persona.title) + '</h2>' +
+      '<p class="persona-line anim" style="--d:.75s">' + esc(g.persona.line) + '</p>');
+    add("aura", "AURA", 6200, false,
+      '<p class="skicker anim" style="--d:0s">GITHUB AURA SCORE</p><div class="aura-ring-wrap anim" style="--d:.12s">' +
+      '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#79c0ff"/><stop offset="55%" stop-color="#2ee6a8"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>' +
+      '<circle class="aura-ring-track" cx="100" cy="100" r="84"></circle><circle class="aura-ring-fill" id="auraRingFill" cx="100" cy="100" r="84"></circle></svg>' +
+      '<div class="aura-center"><span class="aura-score count-up" data-target="' + g.aura + '">0</span>' +
+      '<span class="aura-of">/ 100 GITHUB AURA</span></div>' +
+      '<span class="aura-emoji-badge" aria-hidden="true">' + esc(g.persona.emoji) + '</span></div>' +
+      '<p class="aura-label anim" style="--d:.55s">' + esc(auraLabel(g.aura)) + '</p>');
+    add("prediction", "2027", 7000, true,
+      '<p class="skicker anim" style="--d:0s">2027 PREDICTION</p>' +
+      '<p class="pred-quote-mark anim" style="--d:.1s" aria-hidden="true">“</p>' +
+      '<p class="pred-text anim" style="--d:.22s">In 2027, a repo you almost didn’t publish becomes the one strangers star first. Ship it anyway.</p>' +
+      '<p class="pred-user anim" style="--d:.5s">— FOR @' + esc(g.login.toUpperCase()) + '</p>');
+    add("share", "SHARE", 0, false,
+      '<p class="skicker anim" style="--d:0s">YOUR SHARE CARD</p>' +
+      '<div class="story-card-mini anim" style="--d:.12s">' + ghCardHTML(g) + '</div>' +
+      '<div class="story-actions anim" style="--d:.3s"><button class="btn btn-white" id="storyDownloadBtn" type="button">Download story PNG</button>' +
+      '<button class="btn btn-ghost" id="storyShareBtn" type="button" style="display:none;background:rgba(0,0,0,.3);color:#fff;border-color:rgba(255,255,255,.55)">Share PNG…</button></div>' +
+      '<p class="ssub anim" style="--d:.45s;font-size:14px">Post it, then wrap another platform and meet your Digital Twin.</p>');
+    return finalizeSlides(slides);
+  }
+  var renderGithubBase = renderGithub;
+  renderGithub = function(g){
+    renderGithubBase(g);
+    registerTwinSide({ key: "github", label: "GitHub", persona: g.persona.title, emoji: g.persona.emoji,
+      aura: g.aura, meta: "@" + g.login + " · " + fmtNum(g.stars) + " stars" });
+  };
+  if (window.__wrappedTest){
+    window.__wrappedTest.computeSocialStats = computeSocialStats;
+    window.__wrappedTest.parseSocialHandle = parseSocialHandle;
+    window.__wrappedTest.registerTwinSide = registerTwinSide;
+    window.__wrappedTest.hubTwinPair = hubTwinPair;
+  }
+
   /* ================= mode switching ================= */
   var HERO = {
     gift: {
@@ -4233,8 +5487,8 @@
     },
     ai: {
       title: 'Your AI year, wrapped <em>privately.</em>',
-      sub: "Drop your ChatGPT export and get your persona, aura and busiest hour — parsed 100% on your device, never uploaded. Then meet your Digital Twin.",
-      how: ["Export from ChatGPT", "Drop the ZIP here", "Play it, download, post it"]
+      sub: "Copy one magic prompt into ChatGPT, Claude or Gemini, paste the reply back — your persona, aura and busiest hour in 30 seconds. Or drop an export for exact numbers.",
+      how: ["Copy the magic prompt", "Paste your AI’s reply", "Play it, download, post it"]
     },
     wrapped: {
       title: 'Your 2026, wrapped in <em>one card.</em>',
