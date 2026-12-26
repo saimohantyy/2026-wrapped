@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Your 2026, wrapped in one card. Insta Wrapped, AI Wrapped from your ChatGPT export (parsed on your device, never uploaded), your Digital Twin, and a New Year gift card. Free, no sign-up." />
+<meta name="description" content="Your 2026, wrapped in one card. Insta, YouTube, GitHub, Spotify, Threads, X and AI Wrapped (AI chats parsed on your device, never uploaded), your Digital Twin, and a New Year gift card. Free, no sign-up." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="2026 Wrapped" />
 <meta property="og:description" content="Your 2026, wrapped in one card. Three wins, one lesson, one word for 2027 — ready to post in 30 seconds. Free, no sign-up." />
@@ -1204,6 +1204,24 @@
   .twin-vs .vs-mid{align-self:center;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3b1470;font-weight:900;font-size:15px;box-shadow:0 16px 38px rgba(0,0,0,.45)}
   @media (max-height:720px){ .hour-chart{height:140px;margin-top:24px} .topic-bars{gap:11px;margin-top:24px} }
 
+  /* platform shortcut strip (Wrapped home only) */
+  .platform-strip{display:none;max-width:760px;margin:20px auto 0}
+  body[data-mode="wrapped"] .platform-strip{display:block}
+  .platform-strip .ps-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .platform-strip .ps-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .plat-pill{
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:999px;cursor:pointer;
+    background:rgba(255,255,255,.06);border:1.5px solid var(--line);color:var(--ink);
+    font:inherit;font-size:14px;font-weight:700;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .35s var(--spring),border-color .25s,background .25s,box-shadow .3s;
+  }
+  .plat-pill .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  @media (hover:hover){ .plat-pill:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45);box-shadow:0 12px 26px rgba(0,0,0,.4)} }
+  .plat-pill:active{transform:scale(.95)}
+  .plat-pill:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+  #socialHub,#aiSection{scroll-margin-top:96px}
+
 </style>
 </head>
 <body data-mode="wrapped">
@@ -1261,9 +1279,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
         Insta
       </button>
-      <button type="button" id="tabAi" aria-pressed="false" aria-label="AI Wrapped">
+      <button type="button" id="tabAi" aria-pressed="false" aria-label="Socials Wrapped — YouTube, GitHub, Spotify, Threads, X and AI">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
-        AI
+        Socials
       </button>
       <button type="button" id="tabGift" aria-pressed="false" aria-label="New Year Gift Card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.6 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 12 3.6 12 8z"/></svg>
@@ -1275,6 +1293,18 @@
       <span class="pill"><span class="dot"></span> Free · No sign-up · Ready in 30 seconds</span>
       <h1 id="heroTitle">Your 2026, wrapped in <em>one card.</em></h1>
       <p id="heroSub">Three wins, one lesson, one word for 2027 — turned into a share-ready card for Instagram and LinkedIn in 30 seconds.</p>
+      <div class="platform-strip" id="platformStrip">
+        <p class="ps-label">Or wrap a platform</p>
+        <div class="ps-pills" role="group" aria-label="Wrap a platform">
+          <button class="plat-pill" type="button" data-goto-platform="youtube"><span class="dot" style="background:#ff0033"></span>▶️ YouTube</button>
+          <button class="plat-pill" type="button" data-goto-platform="insta"><span class="dot" style="background:#fd1d1d"></span>📸 Insta</button>
+          <button class="plat-pill" type="button" data-goto-platform="github"><span class="dot" style="background:#a371f7"></span>🐙 GitHub</button>
+          <button class="plat-pill" type="button" data-goto-platform="spotify"><span class="dot" style="background:#1db954"></span>🎧 Spotify</button>
+          <button class="plat-pill" type="button" data-goto-platform="threads"><span class="dot" style="background:#e7e9ea"></span>🧵 Threads</button>
+          <button class="plat-pill" type="button" data-goto-platform="x"><span class="dot" style="background:#1d9bf0"></span>𝕏 X</button>
+          <button class="plat-pill" type="button" data-goto-platform="ai"><span class="dot" style="background:#2ee6a8"></span>🤖 AI</button>
+        </div>
+      </div>
       <ol class="how" aria-label="How it works">
         <li><span class="n">1</span> <span id="how1">Add your wins, lesson + word</span></li>
         <li><span class="n">2</span> <span id="how2">Pick a style you love</span></li>
@@ -1529,86 +1559,23 @@
       </div>
     </section>
 
-    <!-- ===== MODE: AI WRAPPED ===== -->
+    <!-- ===== MODE: SOCIALS WRAPPED (hub first, AI below) ===== -->
     <section class="mode-panel" id="panelAi">
       <div class="grid">
         <div class="panel">
-          <h2>Your AI Wrapped</h2>
-          <p class="sub">OpenAI never made a 2026 one — so here’s yours, in <strong>under 30 seconds</strong>. No export email, no waiting, no password. Quick mode asks <em>your own AI</em> to estimate your year; the export below gives exact numbers if you want them.</p>
-          <div class="quick-box" id="quickBox">
-            <h3>⚡ Quick mode — 30 seconds</h3>
-            <p class="qsub">The authorize-style shortcut, honestly: ChatGPT/Claude/Gemini don’t offer a login that shares chat history with anyone. So your AI summarises itself, you paste the reply here, and your Wrapped appears. Nothing leaves this tab.</p>
-            <div class="qstep"><span class="n">1</span><div>
-              <strong>Copy the magic prompt, paste it into your AI</strong>
-              <button class="btn btn-ai" id="copyPromptBtn" type="button">Copy magic prompt</button>
-              <div class="ai-open-row">
-                <a class="btn btn-ghost" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT ↗</a>
-                <a class="btn btn-ghost" href="https://claude.ai" target="_blank" rel="noopener">Open Claude ↗</a>
-                <a class="btn btn-ghost" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini ↗</a>
-              </div>
-            </div></div>
-            <div class="qstep"><span class="n">2</span><div>
-              <strong>Paste its reply here</strong>
-              <label class="sr-only" for="quickPaste">Paste your AI reply</label>
-              <textarea id="quickPaste" placeholder="Paste the whole reply — code block and all. We’ll find the JSON inside it."></textarea>
-              <button class="btn btn-ai" id="quickGoBtn" type="button" style="margin-top:10px">✦ Show my Wrapped</button>
-              <p class="field-hint">Labelled “estimated by your AI” on your card — ranges, not fake precision.</p>
-            </div></div>
-          </div>
-          <h3 class="exact-label">Want exact numbers instead? Drop your export</h3>
-
-          <div class="dropzone" id="aiDropzone">
-            <strong>Drop your export here</strong>
-            <p>The ZIP ChatGPT emails you, or just its <code>conversations.json</code>. Claude exports work too. It never leaves this tab.</p>
-            <label class="sr-only" for="aiFile">ChatGPT or Claude export file (ZIP or JSON)</label>
-            <input type="file" id="aiFile" accept=".zip,.json,application/zip,application/json" aria-label="ChatGPT or Claude export file (ZIP or JSON)" />
-          </div>
-          <div class="ai-status" id="aiStatus" role="status" aria-live="polite"></div>
-          <p class="sample-note" id="aiSampleNote">🧪 This is <strong>sample data</strong> so you can see the magic — drop your real export above for your actual Wrapped.</p>
-          <div class="ai-stats-grid" id="aiStatsGrid"></div>
-
-          <label style="margin-top:22px">No export yet? Get one in 3 steps</label>
-          <ol class="export-steps">
-            <li><span class="n">1</span><span>In ChatGPT, open <strong>Settings → Data controls → Export data</strong> and confirm.</span></li>
-            <li><span class="n">2</span><span>Open the email from OpenAI and download the ZIP (it can take a few minutes to arrive).</span></li>
-            <li><span class="n">3</span><span>Drop that ZIP above — or unzip it and drop <code>conversations.json</code>. Done.</span></li>
-          </ol>
-          <div class="cta-block">
-            <button class="btn btn-ghost" id="aiSampleBtn" type="button" style="width:100%">🧪 Try sample data first</button>
-          </div>
-
-          <div class="cta-block">
-            <button class="btn btn-ai" id="playAiBtn" type="button">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
-              Play my AI Wrapped
-            </button>
-            <button class="btn btn-ghost" id="downloadAiBtn" type="button" style="width:100%;margin-top:10px">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
-              Download story PNG (1080 × 1920)
-            </button>
-            <button class="btn btn-ghost" id="shareAiBtn" type="button" style="display:none;width:100%;margin-top:10px">Share story PNG…</button>
-          </div>
-          <div class="btn-row" style="margin-top:12px">
-            <a class="btn btn-wa" id="aiWaBtn" href="#" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-              WhatsApp caption
-            </a>
-          </div>
-          <div class="cta-block" id="aiTwinCta" style="display:none">
-            <button class="btn btn-twin" id="aiTwinBtn" type="button">✦ Add your Insta side — unlock your Digital Twin</button>
-          </div>
-          <div class="twin-box" id="twinBoxAi"></div>
-          <div class="gh-box" id="socialHub">
-            <h3>✦ Socials Wrapped hub</h3>
+          <h2>Your Socials Wrapped</h2>
+          <p class="sub">YouTube, GitHub, Spotify, Threads, X, Insta and AI — pick a platform below, type your username, and get your 2026 as a story + share card. Do any two and your Digital Twin unlocks.</p>
+          <div class="gh-box" id="socialHub" style="margin-top:0">
+            <h3>✦ Pick your platform</h3>
             <p class="qsub">Every platform, one place: username in, story + share card out. Do any two and your Digital Twin unlocks with those sides.</p>
             <div class="chips" id="socialChips" role="group" aria-label="Choose platform">
-              <button class="chip" type="button" data-social="insta">📸 Insta</button>
-              <button class="chip" type="button" data-social="ai">🤖 AI</button>
-              <button class="chip" type="button" data-social="github" aria-pressed="true">🐙 GitHub</button>
               <button class="chip" type="button" data-social="youtube" aria-pressed="false">▶️ YouTube</button>
+              <button class="chip" type="button" data-social="github" aria-pressed="true">🐙 GitHub</button>
+              <button class="chip" type="button" data-social="insta" aria-pressed="false">📸 Insta</button>
               <button class="chip" type="button" data-social="spotify" aria-pressed="false">🎧 Spotify</button>
               <button class="chip" type="button" data-social="threads" aria-pressed="false">🧵 Threads</button>
               <button class="chip" type="button" data-social="x" aria-pressed="false">𝕏 X</button>
+              <button class="chip" type="button" data-social="ai" aria-pressed="false">🤖 AI</button>
             </div>
 
             <div class="social-panel" id="socialPanelGithub">
@@ -1697,6 +1664,71 @@
 
             <div class="twin-box" id="hubTwinBox" style="margin-top:20px"></div>
           </div>
+          <h2 id="aiSection" style="margin-top:32px">🤖 Your AI Wrapped</h2>
+          <p class="sub">OpenAI never made a 2026 one — so here’s yours, in <strong>under 30 seconds</strong>. No export email, no waiting, no password. Quick mode asks <em>your own AI</em> to estimate your year; the export below gives exact numbers if you want them.</p>
+          <div class="quick-box" id="quickBox">
+            <h3>⚡ Quick mode — 30 seconds</h3>
+            <p class="qsub">The authorize-style shortcut, honestly: ChatGPT/Claude/Gemini don’t offer a login that shares chat history with anyone. So your AI summarises itself, you paste the reply here, and your Wrapped appears. Nothing leaves this tab.</p>
+            <div class="qstep"><span class="n">1</span><div>
+              <strong>Copy the magic prompt, paste it into your AI</strong>
+              <button class="btn btn-ai" id="copyPromptBtn" type="button">Copy magic prompt</button>
+              <div class="ai-open-row">
+                <a class="btn btn-ghost" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT ↗</a>
+                <a class="btn btn-ghost" href="https://claude.ai" target="_blank" rel="noopener">Open Claude ↗</a>
+                <a class="btn btn-ghost" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini ↗</a>
+              </div>
+            </div></div>
+            <div class="qstep"><span class="n">2</span><div>
+              <strong>Paste its reply here</strong>
+              <label class="sr-only" for="quickPaste">Paste your AI reply</label>
+              <textarea id="quickPaste" placeholder="Paste the whole reply — code block and all. We’ll find the JSON inside it."></textarea>
+              <button class="btn btn-ai" id="quickGoBtn" type="button" style="margin-top:10px">✦ Show my Wrapped</button>
+              <p class="field-hint">Labelled “estimated by your AI” on your card — ranges, not fake precision.</p>
+            </div></div>
+          </div>
+          <h3 class="exact-label">Want exact numbers instead? Drop your export</h3>
+
+          <div class="dropzone" id="aiDropzone">
+            <strong>Drop your export here</strong>
+            <p>The ZIP ChatGPT emails you, or just its <code>conversations.json</code>. Claude exports work too. It never leaves this tab.</p>
+            <label class="sr-only" for="aiFile">ChatGPT or Claude export file (ZIP or JSON)</label>
+            <input type="file" id="aiFile" accept=".zip,.json,application/zip,application/json" aria-label="ChatGPT or Claude export file (ZIP or JSON)" />
+          </div>
+          <div class="ai-status" id="aiStatus" role="status" aria-live="polite"></div>
+          <p class="sample-note" id="aiSampleNote">🧪 This is <strong>sample data</strong> so you can see the magic — drop your real export above for your actual Wrapped.</p>
+          <div class="ai-stats-grid" id="aiStatsGrid"></div>
+
+          <label style="margin-top:22px">No export yet? Get one in 3 steps</label>
+          <ol class="export-steps">
+            <li><span class="n">1</span><span>In ChatGPT, open <strong>Settings → Data controls → Export data</strong> and confirm.</span></li>
+            <li><span class="n">2</span><span>Open the email from OpenAI and download the ZIP (it can take a few minutes to arrive).</span></li>
+            <li><span class="n">3</span><span>Drop that ZIP above — or unzip it and drop <code>conversations.json</code>. Done.</span></li>
+          </ol>
+          <div class="cta-block">
+            <button class="btn btn-ghost" id="aiSampleBtn" type="button" style="width:100%">🧪 Try sample data first</button>
+          </div>
+
+          <div class="cta-block">
+            <button class="btn btn-ai" id="playAiBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              Play my AI Wrapped
+            </button>
+            <button class="btn btn-ghost" id="downloadAiBtn" type="button" style="width:100%;margin-top:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+              Download story PNG (1080 × 1920)
+            </button>
+            <button class="btn btn-ghost" id="shareAiBtn" type="button" style="display:none;width:100%;margin-top:10px">Share story PNG…</button>
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn btn-wa" id="aiWaBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+              WhatsApp caption
+            </a>
+          </div>
+          <div class="cta-block" id="aiTwinCta" style="display:none">
+            <button class="btn btn-twin" id="aiTwinBtn" type="button">✦ Add your Insta side — unlock your Digital Twin</button>
+          </div>
+          <div class="twin-box" id="twinBoxAi"></div>
           <p class="privacy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             <span>Your export is read locally in your browser and the numbers are computed here — nothing is uploaded, no account, no tracking. Close the tab and it’s gone.</span>
@@ -5231,20 +5263,47 @@
   /* hub chips */
   var SOCIAL_PANELS = { github: "socialPanelGithub", youtube: "socialPanelYoutube",
     spotify: "socialPanelSpotify", threads: "socialPanelThreads", x: "socialPanelX" };
+  function selectSocial(key){
+    document.querySelectorAll("#socialChips .chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-social") === key ? "true" : "false");
+    });
+    Object.keys(SOCIAL_PANELS).forEach(function(k){
+      $(SOCIAL_PANELS[k]).hidden = k !== key;
+    });
+  }
+  function goToPlatform(key){
+    if (key === "insta"){
+      setMode("insta");
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      return;
+    }
+    setMode("ai"); /* Socials tab */
+    if (key === "ai"){
+      $("aiSection").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    selectSocial(key);
+    $("socialHub").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  }
   document.querySelectorAll("#socialChips .chip").forEach(function(chip){
     chip.addEventListener("click", function(){
       var key = chip.getAttribute("data-social");
-      if (key === "insta" || key === "ai"){
-        setMode(key);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (key === "insta"){
+        setMode("insta");
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
         return;
       }
-      document.querySelectorAll("#socialChips .chip").forEach(function(c){
-        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
-      });
-      Object.keys(SOCIAL_PANELS).forEach(function(k){
-        $(SOCIAL_PANELS[k]).hidden = k !== key;
-      });
+      if (key === "ai"){
+        $("aiSection").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        return;
+      }
+      selectSocial(key);
+    });
+  });
+  /* home platform strip -> Socials hub with platform preselected */
+  document.querySelectorAll("[data-goto-platform]").forEach(function(pill){
+    pill.addEventListener("click", function(){
+      goToPlatform(pill.getAttribute("data-goto-platform"));
     });
   });
   renderHubTwin();
@@ -5486,9 +5545,9 @@
       how: ["Fetch your public profile", "Pick your era + emoji", "Play it, download, post it"]
     },
     ai: {
-      title: 'Your AI year, wrapped <em>privately.</em>',
-      sub: "Copy one magic prompt into ChatGPT, Claude or Gemini, paste the reply back — your persona, aura and busiest hour in 30 seconds. Or drop an export for exact numbers.",
-      how: ["Copy the magic prompt", "Paste your AI’s reply", "Play it, download, post it"]
+      title: 'Every platform, wrapped <em>in one place.</em>',
+      sub: "YouTube, GitHub, Spotify, Threads, X, Insta and AI — username in, story + share card out. No passwords, no sign-up.",
+      how: ["Pick your platform below", "Type your username", "Play it, download, post it"]
     },
     wrapped: {
       title: 'Your 2026, wrapped in <em>one card.</em>',
