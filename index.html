@@ -17,7 +17,7 @@
 <title>2026 Wrapped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light dark;
@@ -1222,6 +1222,45 @@
   .plat-pill:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
   #socialHub,#aiSection{scroll-margin-top:96px}
 
+  /* ================= performance pass =================
+     Same look, cheaper frames:
+     - aurora glows are radial gradients (compositor-only drift) instead of
+       three viewport-sized blur(90px) layers re-rasterised every frame;
+       registered <color> properties keep the per-tab glow crossfade
+     - backdrop-blur radii cut, smallest on phones (weakest GPUs), and
+       dropped entirely on small glass chips that sit over a near-static bg
+     - ambient animation pauses while the tab is hidden or a story is open
+       (body.perf-paused, toggled from JS) and on data-saver (body.saver)
+     - no permanent will-change; panel entrance is opacity-only so the
+       glass panels' backdrop blur is not re-computed per frame */
+  @property --glow1{syntax:"<color>";inherits:true;initial-value:#5b21b6}
+  @property --glow2{syntax:"<color>";inherits:true;initial-value:#c026d3}
+  body{transition:--glow1 1.2s ease,--glow2 1.2s ease}
+  .aurora i{filter:none;will-change:auto;transition:none}
+  .aurora .a1{background:radial-gradient(circle at center,var(--glow1) 0%,transparent 64%)}
+  .aurora .a2{background:radial-gradient(circle at center,var(--glow2) 0%,transparent 64%)}
+  .aurora .a3{background:radial-gradient(circle at center,var(--accent2) 0%,transparent 64%)}
+  .panel{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .switcher{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .mode-panel.active{animation:panelFade .4s ease both}
+  @keyframes panelFade{from{opacity:0}to{opacity:1}}
+  .wcard,.icard,.xcard{will-change:auto}
+  @media (hover:hover){
+    .preview-col:hover .wcard,.preview-col:hover .icard,.preview-col:hover .xcard{will-change:transform}
+  }
+  footer{content-visibility:auto;contain-intrinsic-size:auto 120px}
+  body.perf-paused .aurora i,body.perf-paused .hero .pill .dot{animation-play-state:paused}
+  body.saver .aurora i{animation:none}
+  body.saver .panel,body.saver .switcher{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.saver .panel{background:linear-gradient(165deg,rgba(24,28,58,.92),rgba(13,17,38,.94) 55%)}
+  body.saver .switcher{background:rgba(13,17,38,.94)}
+  @media (max-width:640px){
+    .panel{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .switcher{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .how li,.hero .pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(13,17,38,.55)}
+    .aurora .a3{display:none}
+  }
+
 </style>
 </head>
 <body data-mode="wrapped">
@@ -1774,6 +1813,24 @@
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* data-saver / 2G: ambient layers off, glass goes solid (body.saver) */
+  var saveData = !!(navigator.connection &&
+    (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || "")));
+  if (saveData) document.body.classList.add("saver");
+  var idle = window.requestIdleCallback
+    ? function(fn){ requestIdleCallback(fn, { timeout: 2000 }); }
+    : function(fn){ setTimeout(fn, 200); };
+  /* thumbnail-sized avatar where the CDN supports a size parameter
+     (GitHub ?s=, Google/YouTube =sNNN); signed Insta URLs pass through */
+  function thumbURL(src, px){
+    if (!src || typeof src !== "string") return src;
+    if (/avatars\.githubusercontent\.com/.test(src))
+      return src + (src.indexOf("?") >= 0 ? "&" : "?") + "s=" + px;
+    if (/googleusercontent\.com|ggpht\.com/.test(src))
+      return src.replace(/=s\d+(-c)?/, "=s" + px + "$1")
+                .replace(/\/s\d+(-c)?\//, "/s" + px + "$1/");
+    return src;
+  }
 
   /* ================= gift link encoding (emoji + any language safe) =================
      New links are #g=<payload>: one header byte (type / theme / preset id
@@ -2403,6 +2460,7 @@
   var instaEmoji = "🔥";
   var instaStyle = "Weekend dumper";
   var instaAvatar = ""; /* remote profile-pic URL or local data URL */
+  var instaAvatarThumb = ""; /* smaller display copy when the API sends one */
   var instaExtra = null; /* fetched bio / verified / latest posts, or null in manual mode */
 
   function parseUsername(raw){
@@ -2439,7 +2497,7 @@
       following: g === null ? EXAMPLE_I.following : g,
       posts: posts === null ? EXAMPLE_I.posts : posts,
       era: instaEra, emoji: instaEmoji, style: instaStyle,
-      avatar: instaAvatar, isExample: isExample,
+      avatar: instaAvatar, avatarThumb: instaAvatarThumb, isExample: isExample,
       extra: (instaExtra && instaExtra.username === user) ? instaExtra : null
     };
   }
@@ -2562,11 +2620,11 @@
     var imgs = postList(v).filter(function(p){ return p.image; }).slice(0, max || 4);
     if (imgs.length < 3) return "";
     return '<div class="ithumbs" aria-hidden="true">' + imgs.map(function(p){
-      return '<img src="' + esc(p.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />';
+      return '<img src="' + esc(p.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />';
     }).join("") + '</div>';
   }
   function avatarHTML(v){
-    if (v.avatar) return '<span class="avatar-ring"><img src="' + esc(v.avatar) + '" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'grid\'" /><span class="avatar-initial" style="display:none">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
+    if (v.avatar) return '<span class="avatar-ring"><img src="' + esc(thumbURL(v.avatarThumb || v.avatar, 320)) + '" alt="" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'grid\'" /><span class="avatar-initial" style="display:none">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
     return '<span class="avatar-ring"><span class="avatar-initial">' + esc((v.name || v.user || "?").charAt(0).toUpperCase()) + '</span></span>';
   }
   function instaCardHTML(v){
@@ -2764,6 +2822,7 @@
         /* profile picture: keep the full signed URL (600+ chars) —
            truncating it was why pictures never loaded */
         instaAvatar = cleanImgUrl(data.avatar) || cleanImgUrl(data.avatarThumb);
+        instaAvatarThumb = cleanImgUrl(data.avatarThumb) || "";
         instaExtra = sanitizeExtra(data, fetchedUser || user);
         var postCount = instaExtra.latestPosts.length;
         setInstaStatus("ok", "Pulled from your public Instagram profile ✓" +
@@ -2913,7 +2972,7 @@
       if (t.url) topMeta.push('<a href="' + esc(t.url) + '" target="_blank" rel="noopener">View post ↗</a>');
       add("toppost", "TOP", 7200, false,
         '<p class="skicker anim" style="--d:0s">YOUR TOP POST</p>' +
-        '<img class="top-post-img anim" style="--d:.14s" src="' + esc(t.image) + '" alt="' + esc(t.alt || "Your most-liked post") + '" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display=\'none\'" />' +
+        '<img class="top-post-img anim" style="--d:.14s" src="' + esc(t.image) + '" alt="' + esc(t.alt || "Your most-liked post") + '" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display=\'none\'" />' +
         (t.caption ? '<p class="top-post-caption anim" style="--d:.34s">“' + esc(t.caption) + '”</p>' : '') +
         chips(topMeta, 0.5));
     }
@@ -2932,7 +2991,7 @@
       var highlightRow = "";
       if (ex && ex.highlights.length){
         highlightRow = '<div class="highlight-row anim" style="--d:.62s">' + ex.highlights.slice(0, 5).map(function(h){
-          return '<figure><img src="' + esc(h.cover) + '" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentNode.remove()" />' +
+          return '<figure><img src="' + esc(h.cover) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.parentNode.remove()" />' +
             (h.title ? "<figcaption>" + esc(h.title) + "</figcaption>" : "") + "</figure>";
         }).join("") + "</div>";
       }
@@ -2940,7 +2999,7 @@
         '<p class="skicker anim" style="--d:0s">YOUR YEAR IN POSTS</p>' +
         '<h2 class="anim" style="--d:.08s">The grid<br/>remembers.</h2>' +
         '<div class="collage-grid anim" style="--d:.24s">' + gridImgs.map(function(p){
-          return '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || "") + '" loading="lazy" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />';
+          return '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || "") + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.remove()" />';
         }).join("") + "</div>" +
         chips(gridMeta, 0.48) + highlightRow);
     }
@@ -3034,9 +3093,29 @@
     }
   }
   /* ---- paced auto-advance ---- */
+  var storyFillEl = null, storyFillFrac = -1;
   function storySetFill(frac){
-    var seg = document.querySelectorAll("#storyProgress i")[storyIndex];
-    if (seg) seg.firstChild.style.transform = "scaleX(" + Math.max(0, Math.min(1, frac)) + ")";
+    frac = Math.max(0, Math.min(1, frac));
+    if (!storyFillEl) return;
+    if (frac !== 0 && frac !== 1 && Math.abs(frac - storyFillFrac) < 0.002) return;
+    storyFillFrac = frac;
+    storyFillEl.style.transform = "scaleX(" + frac + ")";
+  }
+  /* warm the next slide's image(s) while this one plays, so the tap
+     never waits on the network; skipped on data-saver */
+  function preloadNextSlide(){
+    var next = storySlides[storyIndex + 1];
+    if (!next || saveData) return;
+    var tags = next.match(/<img[^>]+src="[^"]+"/g);
+    if (!tags) return;
+    tags.slice(0, 2).forEach(function(tag){
+      var src = (tag.match(/src="([^"]+)"/) || [])[1];
+      if (!src) return;
+      var img = new Image();
+      img.decoding = "async";
+      if (/^https:\/\//.test(src)){ img.crossOrigin = "anonymous"; img.referrerPolicy = "no-referrer"; }
+      img.src = src.replace(/&amp;/g, "&");
+    });
   }
   function storyStopTimer(){
     storyTimerGen++; /* invalidate any orphaned tick loop */
@@ -3094,6 +3173,9 @@
     $("storyProgress").innerHTML = storySlides.map(function(_, i){
       return '<i class="' + (i < storyIndex ? "done" : "") + '"><b></b></i>';
     }).join("");
+    var seg = document.querySelectorAll("#storyProgress i")[storyIndex];
+    storyFillEl = seg ? seg.firstChild : null;
+    storyFillFrac = -1;
     $("storyPrevBtn").disabled = storyIndex === 0;
     $("storyNextBtn").textContent = storyIndex === storySlides.length - 1 ? "Done ✓" : "Next →";
     storyElapsed = 0;
@@ -3123,6 +3205,7 @@
       });
     }
     storyStartTimer();
+    preloadNextSlide();
   }
   function openStory(){
     storyKind = "insta";
@@ -3134,6 +3217,7 @@
     storyPaused = false;
     $("storyOverlay").classList.add("show");
     document.body.classList.add("story-open");
+    syncSnow();
     renderSlide(0);
     burstConfetti(70);
   }
@@ -3142,6 +3226,7 @@
     storyPaused = false;
     $("storyOverlay").classList.remove("show", "show-paused");
     document.body.classList.remove("story-open");
+    syncSnow();
   }
   function storyGo(delta){
     var next = storyIndex + delta;
@@ -4037,6 +4122,7 @@
     storyPaused = false;
     $("storyOverlay").classList.add("show");
     document.body.classList.add("story-open");
+    syncSnow();
     renderSlide(0);
     burstConfetti(70);
   }
@@ -5315,7 +5401,7 @@
     add("intro", cfg.label.toUpperCase().slice(0, 4), 5400, false,
       '<p class="skicker anim" style="--d:0s">' + esc(cfg.kicker) + '</p>' +
       '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
-      (d.avatar ? '<span class="anim" style="--d:.2s;display:block"><img src="' + esc(d.avatar) + '" alt="" style="width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);margin-top:22px" /></span>' : '') +
+      (d.avatar ? '<span class="anim" style="--d:.2s;display:block"><img src="' + esc(thumbURL(d.avatar, 264)) + '" alt="" width="132" height="132" decoding="async" style="width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);margin-top:22px" /></span>' : '') +
       '<p class="ssub anim" style="--d:.35s">' + esc(d.name || (d.username ? "@" + d.username : cfg.label)) +
         ', your year on ' + esc(cfg.label) + ', scene by scene.</p>' +
       '<span class="tap-hint-pill anim" style="--d:.55s">Tap to begin →</span>');
@@ -5446,7 +5532,7 @@
     add("intro", "GH", 5400, false,
       '<p class="skicker anim" style="--d:0s">GITHUB · WRAPPED</p>' +
       '<p class="story-intro-year anim" style="--d:.08s">2026</p>' +
-      (g.avatar ? '<span class="anim" style="--d:.2s;display:block"><img src="' + esc(g.avatar) + '" alt="" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.75);margin-top:22px" /></span>' : '') +
+      (g.avatar ? '<span class="anim" style="--d:.2s;display:block"><img src="' + esc(thumbURL(g.avatar, 280)) + '" alt="" width="140" height="140" decoding="async" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.75);margin-top:22px" /></span>' : '') +
       '<p class="ssub anim" style="--d:.35s">@' + esc(g.login) + (g.name ? ' · ' + esc(g.name) : '') +
         ' — ' + g.ageYears + ' years on GitHub, and 2026 had receipts.</p>' +
       '<span class="tap-hint-pill anim" style="--d:.55s">Tap to begin →</span>');
@@ -5556,24 +5642,36 @@
     }
   };
   var MODE_INDEX = { wrapped: 0, insta: 1, ai: 2, gift: 3 };
+  var currentMode = "wrapped";
+  var previewReady = { insta: false, ai: false };
+  var modeEls = null;
   function setMode(mode){
+    if (mode === currentMode && modeEls) return;
+    currentMode = mode;
+    if (!modeEls){
+      modeEls = {
+        thumb: $("switchThumb"), hero: document.querySelector(".hero"),
+        tabs: { gift: $("tabGift"), wrapped: $("tabWrapped"), insta: $("tabInsta"), ai: $("tabAi") },
+        panels: { gift: $("panelGift"), wrapped: $("panelWrapped"), insta: $("panelInsta"), ai: $("panelAi") },
+        title: $("heroTitle"), sub: $("heroSub"),
+        how: [$("how1"), $("how2"), $("how3")]
+      };
+    }
     document.body.setAttribute("data-mode", mode);
-    $("switchThumb").style.transform = "translateX(" + (MODE_INDEX[mode] * 100) + "%)";
-    var hero = document.querySelector(".hero");
-    hero.classList.remove("swap"); void hero.offsetWidth; hero.classList.add("swap");
-    $("tabGift").setAttribute("aria-pressed", mode === "gift" ? "true" : "false");
-    $("tabWrapped").setAttribute("aria-pressed", mode === "wrapped" ? "true" : "false");
-    $("tabInsta").setAttribute("aria-pressed", mode === "insta" ? "true" : "false");
-    $("tabAi").setAttribute("aria-pressed", mode === "ai" ? "true" : "false");
-    $("panelGift").classList.toggle("active", mode === "gift");
-    $("panelWrapped").classList.toggle("active", mode === "wrapped");
-    $("panelInsta").classList.toggle("active", mode === "insta");
-    $("panelAi").classList.toggle("active", mode === "ai");
-    $("heroTitle").innerHTML = HERO[mode].title;
-    $("heroSub").textContent = HERO[mode].sub;
-    $("how1").textContent = HERO[mode].how[0];
-    $("how2").textContent = HERO[mode].how[1];
-    $("how3").textContent = HERO[mode].how[2];
+    modeEls.thumb.style.transform = "translateX(" + (MODE_INDEX[mode] * 100) + "%)";
+    modeEls.hero.classList.remove("swap"); void modeEls.hero.offsetWidth; modeEls.hero.classList.add("swap");
+    Object.keys(modeEls.tabs).forEach(function(k){
+      modeEls.tabs[k].setAttribute("aria-pressed", mode === k ? "true" : "false");
+      modeEls.panels[k].classList.toggle("active", mode === k);
+    });
+    /* hidden tabs render their preview on first open, not at page load */
+    if (mode === "insta" && !previewReady.insta){ previewReady.insta = true; updateInsta(); }
+    if (mode === "ai" && !previewReady.ai){ previewReady.ai = true; updateAiUI(); }
+    modeEls.title.innerHTML = HERO[mode].title;
+    modeEls.sub.textContent = HERO[mode].sub;
+    modeEls.how[0].textContent = HERO[mode].how[0];
+    modeEls.how[1].textContent = HERO[mode].how[1];
+    modeEls.how[2].textContent = HERO[mode].how[2];
   }
   $("tabGift").addEventListener("click", function(){ setMode("gift"); });
   $("tabWrapped").addEventListener("click", function(){ setMode("wrapped"); });
@@ -5667,48 +5765,79 @@
     return decodeGift(safeDecode(g[1])).then(valid);
   }
 
-  /* ================= snow ================= */
+  /* ================= snow =================
+     Ambient only, so it runs cheap: capped flake count, ~30fps, one
+     batched path per frame, and no rAF at all while the tab is hidden,
+     a story is open, or data-saver is on. Resize re-seeds only on a real
+     width change, so the mobile URL bar showing/hiding mid-scroll never
+     restarts it. Starts on idle, after first paint. */
   var snowCanvas = $("snow"), snowCtx = snowCanvas.getContext("2d");
-  var flakes = [];
-  function sizeSnow(){
-    snowCanvas.width = window.innerWidth;
-    snowCanvas.height = window.innerHeight;
+  var flakes = [], snowRaf = null, snowLast = 0, snowW = 0;
+  function snowWanted(){
+    return !reducedMotion && !saveData && !document.hidden &&
+      !document.body.classList.contains("story-open");
   }
   function initSnow(){
-    sizeSnow();
-    var count = Math.min(90, Math.floor(window.innerWidth / 14));
+    snowW = window.innerWidth;
+    snowCanvas.width = snowW;
+    snowCanvas.height = window.innerHeight;
+    var count = Math.min(56, Math.floor(snowW / 22));
     flakes = [];
     for (var i = 0; i < count; i++){
       flakes.push({
         x: Math.random() * snowCanvas.width,
         y: Math.random() * snowCanvas.height,
         r: 1 + Math.random() * 2.6,
-        s: 0.35 + Math.random() * 0.9,
+        s: 0.7 + Math.random() * 1.8,
         drift: Math.random() * Math.PI * 2
       });
     }
   }
-  function drawSnow(){
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    snowCtx.fillStyle = "rgba(255,255,255,.85)";
-    flakes.forEach(function(f){
-      f.y += f.s;
-      f.drift += 0.008;
-      f.x += Math.sin(f.drift) * 0.4;
-      if (f.y > snowCanvas.height + 6){ f.y = -6; f.x = Math.random() * snowCanvas.width; }
-      if (f.x > snowCanvas.width + 6) f.x = -6;
-      if (f.x < -6) f.x = snowCanvas.width + 6;
+  function drawSnow(ts){
+    snowRaf = null;
+    if (!snowWanted()) return;
+    if (ts - snowLast >= 33){
+      snowLast = ts;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCtx.fillStyle = "rgba(255,255,255,.85)";
       snowCtx.beginPath();
-      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      flakes.forEach(function(f){
+        f.y += f.s;
+        f.drift += 0.016;
+        f.x += Math.sin(f.drift) * 0.8;
+        if (f.y > snowCanvas.height + 6){ f.y = -6; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = snowCanvas.width + 6;
+        snowCtx.moveTo(f.x + f.r, f.y);
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      });
       snowCtx.fill();
-    });
-    requestAnimationFrame(drawSnow);
+    }
+    snowRaf = requestAnimationFrame(drawSnow);
   }
-  if (!reducedMotion){
-    initSnow();
-    drawSnow();
-    window.addEventListener("resize", initSnow);
+  function syncSnow(){
+    document.body.classList.toggle("perf-paused",
+      document.hidden || document.body.classList.contains("story-open"));
+    if (snowWanted()){
+      if (!flakes.length) initSnow();
+      if (!snowRaf) snowRaf = requestAnimationFrame(drawSnow);
+    } else if (snowRaf){
+      cancelAnimationFrame(snowRaf);
+      snowRaf = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    }
   }
+  document.addEventListener("visibilitychange", syncSnow);
+  var snowResizeT = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(snowResizeT);
+    snowResizeT = setTimeout(function(){
+      if (!flakes.length) return;
+      if (Math.abs(window.innerWidth - snowW) > 40) initSnow();
+      else snowCanvas.height = window.innerHeight;
+    }, 180);
+  }, { passive: true });
+  idle(syncSnow);
 
   /* ================= confetti ================= */
   var confCanvas = $("confetti"), confCtx = confCanvas.getContext("2d");
@@ -5716,8 +5845,12 @@
   var CONFETTI_COLORS = ["#e63946", "#f2c14e", "#57b06a", "#ffffff", "#f6c6d3", "#7fc8a9"];
   function burstConfetti(n){
     if (reducedMotion) return;
-    confCanvas.width = window.innerWidth;
-    confCanvas.height = window.innerHeight;
+    n = Math.min(n, saveData ? 60 : Math.max(50, Math.floor(window.innerWidth / 6)));
+    if (particles.length + n > 240) particles.splice(0, particles.length + n - 240);
+    if (confCanvas.width !== window.innerWidth || confCanvas.height !== window.innerHeight){
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+    }
     var cx = window.innerWidth / 2;
     var cy = Math.min(window.innerHeight * 0.42, 460);
     for (var i = 0; i < n; i++){
@@ -5787,26 +5920,33 @@
     ["wPreview", "instaPreview", "xPreview", "aiPreview"].forEach(function(id){
       var wrap = $(id);
       if (!wrap) return;
+      var rect = null, tiltRaf = null, lastX = 0, lastY = 0;
+      wrap.addEventListener("pointerenter", function(){ rect = wrap.getBoundingClientRect(); }, { passive: true });
       wrap.addEventListener("pointermove", function(e){
-        var card = wrap.firstElementChild;
-        if (!card) return;
-        var r = wrap.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "rotateY(" + (px * 7).toFixed(2) + "deg) rotateX(" + (-py * 7).toFixed(2) + "deg) translateY(-3px)";
-      });
+        lastX = e.clientX; lastY = e.clientY;
+        if (tiltRaf) return;
+        tiltRaf = requestAnimationFrame(function(){
+          tiltRaf = null;
+          var card = wrap.firstElementChild;
+          if (!card || !rect) return;
+          var px = (lastX - rect.left) / rect.width - 0.5;
+          var py = (lastY - rect.top) / rect.height - 0.5;
+          card.style.transform = "rotateY(" + (px * 7).toFixed(2) + "deg) rotateX(" + (-py * 7).toFixed(2) + "deg) translateY(-3px)";
+        });
+      }, { passive: true });
       wrap.addEventListener("pointerleave", function(){
+        rect = null;
+        if (tiltRaf){ cancelAnimationFrame(tiltRaf); tiltRaf = null; }
         var card = wrap.firstElementChild;
         if (card) card.style.transform = "";
-      });
+      }, { passive: true });
     });
   }
 
   /* ================= init ================= */
   updateGift();
   updateWrapped();
-  updateInsta();
-  updateAiUI();
+  /* insta + AI/socials previews render lazily on first tab open */
   cardFromUrl().then(function(incoming){
     if (incoming) showRecipient(incoming);
   });
